@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { personal } from "@/data/personal";
 import { workExperience, consultingRole } from "@/data/experience";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 export default function About() {
   return (
@@ -18,6 +19,38 @@ export default function About() {
           <p className="font-display text-3xl md:text-4xl text-ink leading-tight max-w-4xl mb-10">
             {personal.bio[0]}
           </p>
+
+          <motion.dl
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.08 } },
+            }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 max-w-4xl mb-14 pt-8 border-t border-rule"
+          >
+            {personal.stats.map((s) => (
+              <motion.div
+                key={s.label}
+                variants={{
+                  hidden: { opacity: 0, y: 10 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+                  },
+                }}
+              >
+                <dd className="font-display text-3xl sm:text-4xl text-ink leading-none mb-2">
+                  <AnimatedCounter value={s.value} suffix={s.suffix} />
+                </dd>
+                <dt className="text-xs sm:text-sm text-ink-faint uppercase tracking-wide">
+                  {s.label}
+                </dt>
+              </motion.div>
+            ))}
+          </motion.dl>
 
           <div className="grid md:grid-cols-2 gap-x-16 gap-y-6 max-w-4xl">
             <div>

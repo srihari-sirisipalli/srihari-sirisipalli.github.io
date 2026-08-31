@@ -20,6 +20,11 @@ export const personal = {
     { value: 7, suffix: "+", label: "Companies" },
     { value: 5, suffix: "+", label: "Industry Domains" },
   ],
+  now: {
+    focus:
+      "Leading engineering on an Autonomous Underwater Vehicle build. Fractional CTO at Openct. Taking on a few select client projects.",
+    updatedAt: "2026-08-31",
+  },
   email: "sriharisirisipalli0@gmail.com",
   location: "Visakhapatnam, India",
   calendlyUrl: "https://calendly.com/sriharisirisipalli0",

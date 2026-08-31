@@ -16,12 +16,12 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
   const externalHref = hasCaseStudy ? undefined : project.href;
 
   const inner = (
-    <article className="group h-full flex flex-col">
-      <div className="aspect-[16/10] rounded-xl overflow-hidden bg-accent-soft border border-rule mb-4 group-hover:border-accent transition-colors">
+    <article className="group h-full flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:group-hover:translate-y-0">
+      <div className="aspect-[16/10] rounded-xl overflow-hidden bg-accent-soft border border-rule mb-4 group-hover:border-accent transition-all duration-500 group-hover:shadow-[0_18px_50px_-30px_rgba(11,25,48,0.35)]">
         <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           onError={(e) => {
             (e.target as HTMLImageElement).src = "/work/placeholder.svg";
           }}
@@ -52,16 +52,26 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
     </article>
   );
 
+  const focusable =
+    "block group rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+
   return (
     <motion.div variants={staggerItem}>
       {externalHref ? (
-        <a href={externalHref} target="_blank" rel="noopener noreferrer">
+        <a
+          href={externalHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={focusable}
+        >
           {inner}
         </a>
       ) : hasCaseStudy ? (
-        <Link href={`/work/${project.id}`}>{inner}</Link>
+        <Link href={`/work/${project.id}`} className={focusable}>
+          {inner}
+        </Link>
       ) : (
-        <div>{inner}</div>
+        <div className="block group">{inner}</div>
       )}
     </motion.div>
   );

@@ -3,6 +3,7 @@ import { Switch, Route, Redirect } from "wouter";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import HomePage from "@/pages/HomePage";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 
 const WorkPage = lazy(() => import("@/pages/WorkPage"));
 const WorkDetailPage = lazy(() => import("@/pages/WorkDetailPage"));
@@ -28,6 +29,7 @@ export default function App() {
       >
         Skip to main content
       </a>
+      <ScrollProgress />
       <Navigation />
       <main id="main-content">
         <Switch>

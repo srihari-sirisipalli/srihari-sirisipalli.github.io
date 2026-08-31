@@ -61,12 +61,12 @@ function ProjectPreviewCard({ project }: { project: typeof portfolio[number] }) 
   const externalHref = hasCaseStudy ? undefined : project.href;
 
   const inner = (
-    <>
-      <div className="aspect-[4/3] rounded-xl overflow-hidden bg-accent-soft border border-rule mb-4 group-hover:border-accent transition-colors">
+    <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:group-hover:translate-y-0">
+      <div className="aspect-[4/3] rounded-xl overflow-hidden bg-accent-soft border border-rule mb-4 group-hover:border-accent transition-all duration-500 group-hover:shadow-[0_18px_50px_-30px_rgba(11,25,48,0.35)]">
         <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           onError={(e) => {
             (e.target as HTMLImageElement).src = "/work/placeholder.svg";
           }}
@@ -81,12 +81,15 @@ function ProjectPreviewCard({ project }: { project: typeof portfolio[number] }) 
       <p className="text-sm text-ink-soft leading-relaxed">
         {project.description}
       </p>
-    </>
+    </div>
   );
+
+  const focusable =
+    "block group rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
   if (hasCaseStudy) {
     return (
-      <Link href={`/work/${project.id}`} className="block group">
+      <Link href={`/work/${project.id}`} className={focusable}>
         {inner}
       </Link>
     );
@@ -97,7 +100,7 @@ function ProjectPreviewCard({ project }: { project: typeof portfolio[number] }) 
         href={externalHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="block group"
+        className={focusable}
       >
         {inner}
       </a>

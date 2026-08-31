@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 const items = [
-  // AI / ML / DL — first
+  // AI / ML / DL first
   "AI", "Machine Learning", "Deep Learning",
   "PyTorch", "TensorFlow", "Keras", "Scikit-learn", "XGBoost", "LightGBM", "Optuna",
   "Hugging Face", "Transformers", "ONNX",
@@ -36,7 +36,7 @@ const items = [
   "Prometheus", "Grafana", "Weights & Biases", "MLflow",
   // Languages
   "Python", "TypeScript", "JavaScript", "Dart", "C++", "MATLAB", "SQL", "HTML", "CSS",
-  // Marine / naval domain — last
+  // Marine / naval domain last
   "Naval Architecture", "Ship Design", "Offshore Structures", "AUV",
   "Hydrodynamics", "Seakeeping", "Mooring", "Stability",
 ];

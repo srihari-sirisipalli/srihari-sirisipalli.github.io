@@ -1,8 +1,11 @@
 import { useEffect } from "react";
 import Hero from "@/components/sections/Hero";
+import NowStrip from "@/components/sections/NowStrip";
 import WhatIDo from "@/components/sections/WhatIDo";
 import FeaturedWork from "@/components/sections/FeaturedWork";
 import TechMarquee from "@/components/sections/TechMarquee";
+import LatestWriting from "@/components/sections/LatestWriting";
+import RecentActivity from "@/components/sections/RecentActivity";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 
@@ -23,10 +26,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <NowStrip />
       <WhatIDo />
       <TechMarquee />
       <FeaturedWork />
+      <LatestWriting />
       <About />
+      <RecentActivity />
       <Contact />
     </>
   );

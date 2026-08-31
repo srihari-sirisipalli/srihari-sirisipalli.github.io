@@ -5,18 +5,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 - `npm run dev` runs the Vite dev server (root is `client/`, alias `@` resolves to `client/src`).
-- `npm run build` runs `tsc` (typecheck, noEmit, strict) then `vite build` to `dist/`.
+- `npm run build` runs `tsc` (typecheck, `noEmit`, `strict`) then `vite build` to `dist/`.
 - `npm run preview` serves the production build locally.
 
-There is no test runner and no lint script configured. Type errors will fail `build`.
+There is no test runner and no lint script configured. Type errors fail `build`.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` deploys to GitHub Pages on every push to `main`: it runs `npm ci && npm run build` and uploads `dist/` as the Pages artifact. `client/public/.nojekyll` and `client/public/404.html` ship with the build.
+`.github/workflows/deploy.yml` deploys to GitHub Pages on every push to `main`: `npm ci && npm run build`, then uploads `dist/` as the Pages artifact. `client/public/.nojekyll` and `client/public/404.html` ship with the build.
+
+## Ignore these stale files at the repo root
+
+`replit.md` describes an Express/Drizzle/Postgres/TanStack-Query stack that does not exist. `Sri_Hari_Sirisipalli_Resume_v2.html`, `resume-style.css`, `generate_pitch_deck.py`, `attached_assets/`, and `references/` are unrelated to the site build. The site's source lives only under `client/`.
 
 ## Architecture
 
-Multi-page React SPA on top of GitHub Pages. Pure frontend. No backend, no database. The `replit.md` file in the repo describes an Express/Drizzle/Postgres/TanStack-Query stack that does not exist in `package.json`; treat it as stale and ignore it. Actual stack: React 18 + TypeScript + Vite + Tailwind + framer-motion + lucide-react + react-hook-form + **wouter** (router) + **@mdx-js/rollup** + **@mdx-js/react** (case studies as MDX) + **recharts** (case-study charts, lazy-loaded).
+Multi-page React SPA on top of GitHub Pages. Pure frontend, no backend. Stack: React 18 + TypeScript + Vite + Tailwind + framer-motion + lucide-react + react-hook-form + **wouter** (router) + **@mdx-js/rollup** + **@mdx-js/react** (case studies & blog posts as MDX) + **recharts** (case-study charts, lazy-loaded).
 
 ### Routing
 
@@ -24,86 +28,79 @@ Multi-page React SPA on top of GitHub Pages. Pure frontend. No backend, no datab
 
 | Path | Page | Notes |
 |---|---|---|
-| `/` | `pages/HomePage.tsx` | Condensed identity (Hero + featured stats + featured work + about teaser + contact CTA). Eager. |
-| `/work` | `pages/WorkPage.tsx` | Full project landing with `TechStackFrequency` + filters + grid. Lazy. |
-| `/work/:id` | `pages/WorkDetailPage.tsx` | Project deep dive (case study). Lazy. Pulls in Recharts. |
-| `/case/:id` | `Redirect` to `/work/:id` | Backward-compat for the previous URL scheme. |
-| `/experience` | `pages/ExperiencePage.tsx` | `ExperienceTimeline` + tabbed Experience + DomainMatrix. Lazy. |
-| `/about` | `pages/AboutPage.tsx` | Long-form bio + ByTheNumbers + Skills + Education + Leadership. Lazy. |
-| `/contact` | `pages/ContactPage.tsx` | Contact form + Calendly + socials. Lazy. |
-| anything else | `NoMatch` | Inline 404. |
+| `/` | `pages/HomePage.tsx` | Composed of `Hero` + `WhatIDo` + `TechMarquee` + `FeaturedWork` + `About` + `Contact`. Eager. Scrolls to `location.hash` on mount (offset by 72px nav). |
+| `/work` | `pages/WorkPage.tsx` | Full project index. Lazy. |
+| `/work/:id` | `pages/WorkDetailPage.tsx` | Case-study renderer. Lazy. Pulls in Recharts. |
+| `/case/:id` | `Redirect` → `/work/:id` | Backward-compat for the old URL scheme. |
+| `/research` | `pages/ResearchPage.tsx` | Research index. Lazy. |
+| `/experience` | `pages/ExperiencePage.tsx` | Career timeline + tabbed experience. Lazy. |
+| `/blog` | `pages/BlogPage.tsx` | Writing index. Lazy. |
+| `/blog/:slug` | `pages/BlogDetailPage.tsx` | Blog post renderer. Lazy. |
+| anything else | inline `NoMatch` | 404 in `App.tsx`. |
+
+There is **no** `/about` or `/contact` route. About and Contact are sections of the home page, reached by anchor (`/#about`, `/#contact`).
 
 GitHub Pages SPA fallback: `client/public/404.html` encodes the requested path as `?/...` and redirects to `/`; a small inline script at the top of `client/index.html`'s `<body>` decodes it back into the real URL via `history.replaceState` before React mounts. Together they let direct loads of any deep URL resolve correctly.
 
-### Page composition
-
-Pages are thin: each page renders its own header block (terminal-style `$` prompt, gradient-text H1, accent rule, intro paragraph) followed by reusing the established section components (`Hero`, `About`, `ByTheNumbers`, `Experience`, `ExperienceTimeline`, `Skills`, `DomainMatrix`, `Education`, `Leadership`, `Contact`). No page directly authors the inner content; it composes existing section components separated by `<div class="section-divider" />`.
-
-`SectionWrapper` (`components/layout/SectionWrapper.tsx`) gives each section its `id`, padding, max-width (`max-w-7xl`), and framer-motion `whileInView` animation. Used by sections, not by pages directly.
-
 ### Navigation
 
-`components/layout/Navigation.tsx` is route-based, not section-based:
+`components/layout/Navigation.tsx` is a fixed header:
 
-- Top-level routes are `/work`, `/experience`, `/about`, `/contact`. Logo links to `/`.
-- Active route is detected via `useLocation()` from wouter; the matching link gets `aria-current="page"` and the animated underline indicator (`layoutId="nav-indicator"`).
-- `/work/:id` is treated as active for the `/work` nav item via `isActive` helper.
-- Mobile menu auto-closes on route change.
+- Top-level links: `/work` (Work), `/research` (Research), `/experience` (Experience), `/blog` (Writing). Logo links to `/`.
+- A "Book a call" CTA (calendly link from `data/personal.ts`) sits on the far right on desktop, inline on mobile.
+- No active-route indicator or `layoutId` animation; active state is not styled distinctly. Links use plain hover-to-`accent` color.
+- Header adds a subtle shadow after scrolling 12px. Mobile menu is a simple open/close hamburger.
 
-`components/layout/Footer.tsx` mirrors the top nav with a small text-link row plus social links.
+`components/layout/Footer.tsx` mirrors the top row.
 
-### Content is data, not JSX (with one exception)
+### Content is data, not JSX (with two exceptions)
 
-Most content lives in `client/src/data/*.ts` (`personal`, `experience`, `projects`, `skills`, `education`, `leadership`, `caseStudies`). Section components import these and render them. **To change copy, edit the data file, not the component.**
+Most content lives in `client/src/data/*.ts`: `personal`, `experience`, `projects`, `skills`, `education`, `blog`, `caseStudies`. Section components import these. **To change copy, edit the data file, not the component.**
 
-`PortfolioProject` carries an optional `metrics?: PortfolioMetric[]` field. These render as `MetricChip`s above the card description and again above the case-study fold. Add or remove `metrics` entries to control the visual.
+`PortfolioProject` in `data/projects.ts` carries an optional `metrics?: PortfolioMetric[]` used to surface hero numbers on cards and case studies.
 
-**Exception, case studies.** Each `client/src/case-studies/<project-id>.mdx` is content authored as MDX, not data. The slug must match a `PortfolioProject.id`. `data/caseStudies.ts` discovers them via `import.meta.glob` at build time and exposes a `caseStudySlugs` Set. If a case study exists for a project, `PortfolioCard` auto-shows a "Read case study" link to `/work/<id>`. Custom MDX components (`Diagram`, `MetricRow`, `ResultsChart`, `Callout`) are injected via `MDXProvider` in `WorkDetailPage`, so authors use them inline in MDX without importing.
+**Exception 1, case studies.** Each `client/src/case-studies/<project-id>.mdx` is content authored as MDX, not data. The slug must match a `PortfolioProject.id`. `data/caseStudies.ts` discovers them via `import.meta.glob` at build time and exposes a `caseStudySlugs` Set. If a case study exists for a project, its card auto-links to `/work/<id>`. Custom MDX components (`Diagram`, `MetricRow`, `ResultsChart`, `Callout` under `components/case-study/`) are injected via `MDXProvider` in `WorkDetailPage`, so authors use them inline in MDX without importing.
 
-### Work page filtering
+**Exception 2, blog posts.** `client/src/blog/*.mdx` are discovered the same way and rendered by `BlogDetailPage.tsx` at `/blog/:slug`. `data/blog.ts` handles slug discovery and metadata.
 
-`pages/WorkPage.tsx` owns filter state (type, tech multi-select, search query, sort key) and syncs it to the URL query string (`?type=rnd&tech=Python,XGBoost&q=foo&sort=az`) via `URLSearchParams` + `history.replaceState`. The state is also read from the URL on mount, so filtered URLs are shareable. `components/work/ProjectFilters.tsx` is a controlled presentation component; `components/work/ProjectGrid.tsx` is a stateless wrapper around the array of `PortfolioCard`.
+### Home-page sections
 
-### Visual interstitials
+Rendered in order in `HomePage.tsx`:
 
-These are inline-data SVG/chart components that render real numbers from the data layer or hard-coded constants:
-
-- `components/sections/ByTheNumbers.tsx`: aggregate scale numbers (sea states, model fits, DOE cases). 6-cell grid, 6-col on `lg`+.
-- `components/sections/DomainMatrix.tsx`: 7×6 capability-by-domain heat grid. Lives on `/experience` (it used to live in Skills).
-- `components/sections/ExperienceTimeline.tsx`: horizontal SVG career timeline parsing date periods from `experience.ts`. Sits above the tabbed Experience view.
-- `components/sections/TechStackFrequency.tsx`: top-10 technology counts as horizontal gradient bars. Sits at the top of `/work`.
-
-These read their data from inline constants because the values rarely change. If they grow, lift to `data/`.
+1. `Hero` — name, tagline, "I *lead*, *engineer*, and *build*." heading with italic accent verbs, "Book a call" + "See the work" CTAs, photo of Sri (`/sri.jpg` with `/sri-placeholder.svg` fallback).
+2. `WhatIDo` — capability summary.
+3. `TechMarquee` — scrolling technology strip.
+4. `FeaturedWork` — highlighted subset of `projects.ts` entries.
+5. `About` — condensed bio (also the target of the `#about` anchor).
+6. `Contact` — form + Calendly + socials (also the `#contact` anchor). No backend: form must post to a third-party endpoint or be a `mailto:` fallback; check its current implementation before wiring anything new.
 
 ### Styling
 
-- Tailwind with `darkMode: "class"`. Custom palette in `tailwind.config.ts` (`bg`, `primary`, `accent`, `surface`, `text`, `terminal.*`). Prefer these tokens over raw hex.
-- Global styles in `client/src/index.css` define `.gradient-text`, `.glass`, `.glass-strong`, `.glow-border`, `.section-divider`, and the `.case-study-prose` typography for MDX content. Glass classes have solid-color fallback when `backdrop-filter` is unavailable.
-- Inter and Fira Code load from Google Fonts in `client/index.html`. `font-mono` maps to Fira Code.
-- A `prefers-reduced-motion` rule disables animations globally. Keep that working when adding new animated elements.
+Ivory + midnight-navy + rust editorial palette. Light mode only (no `darkMode: "class"` configured). Custom Tailwind tokens in `tailwind.config.ts`:
+
+- `bg` (`#F5EFE4` ivory) with `bg-elev` and `bg-sunk` variants.
+- `ink` (`#0B1930` deep navy) with `ink-soft` and `ink-faint` text tones.
+- `rule` (`#E2D9C4` hairline) with `rule-soft` variant. Use for borders and dividers.
+- `accent` (`#B04A2A` rust) with `accent-ink` and `accent-soft` variants.
+
+Prefer these tokens over raw hex.
+
+Typography: `font-display` maps to **Fraunces** (editorial serif, used for h1/h2/h3 and the logo). `font-sans` maps to **Inter**. Both load from Google Fonts in `client/index.html`. There is no `font-mono` alias; use `ui-monospace, SFMono-Regular, Menlo, monospace` inline for code (matches `.case-study-prose code`). Display sizes `display-xl`/`display-lg`/`display-md` are fluid `clamp()`s with tight tracking.
+
+Global styles in `client/src/index.css` define `.link-underline` (animated underline for inline links), `.hairline` / `.hairline-b` (rule-colored borders), and `.case-study-prose` (Fraunces headings + Inter body, ~68ch, accent-colored bullet markers, code and blockquote treatments) for MDX content.
+
+A `prefers-reduced-motion` rule disables animations globally. Keep that working when adding new animated elements.
 
 ### Em-dash discipline
 
-User preference: zero em-dash (`—`, U+2014) characters anywhere in user-facing copy, comments, MDX, or strings. They read as AI-generated. Use `:`, `,`, `;`, periods, parentheses, or rephrase. En-dashes (`–`, U+2013) are fine for date ranges (`Mar 2024 – Present`) and number ranges (`5–7×`). Run `Grep` for `—` across `client/` after any text edit; it should return zero matches.
+Zero em-dash (`—`, U+2014) characters anywhere in user-facing copy, comments, MDX, or strings — they read as AI-generated. Use `:`, `,`, `;`, periods, parentheses, or rephrase. En-dashes (`–`, U+2013) are fine for date ranges (`Mar 2024 – Present`) and number ranges (`5–7×`). Run `Grep` for `—` across `client/` after any text edit; it should return zero matches.
 
 ### shadcn/ui
 
-`components.json` is configured for shadcn (style `new-york`, aliases set), but no shadcn components or Radix dependencies are installed. `client/src/components/ui/` only holds small bespoke components (`AnimatedCounter`, `Badge`, `MetricChip`). Adding a real shadcn component requires installing the underlying Radix package; do not assume it is present.
+`components.json` exists (style `new-york`, aliases set), but **no shadcn components or Radix packages are installed**. `client/src/components/ui/` holds only small bespoke components (`Badge.tsx`, `PortfolioCard.tsx`). Adding a real shadcn component requires installing the underlying Radix package; do not assume it is present.
 
 ### Build layout note
 
 `vite.config.ts` sets `root: client/` and `outDir: <repo>/dist`. TypeScript is configured with `allowImportingTsExtensions` and `noEmit: true`, so `tsc` only typechecks and Vite emits. The MDX plugin (`@mdx-js/rollup`) runs with `enforce: "pre"` so it transforms `.mdx` to JSX before the React plugin sees it. `client/src/mdx.d.ts` declares the MDX module type and references `vite/client` types so `import.meta.glob` typechecks.
 
-### Bundle expectations
-
-After lazy-splitting, target chunk sizes (gzipped):
-
-- `index` (home page bundle): ~110 KB
-- `WorkPage`: ~3 KB
-- `WorkDetailPage` (Recharts): ~117 KB, only loaded on `/work/:id`
-- `ExperiencePage`: ~7 KB
-- `AboutPage`: ~7 KB
-- `ContactPage`: ~11 KB
-- Each MDX case study: 3 to 4 KB
-
-Watch the `index` chunk in particular when adding new home-page features. Heavy deps (charts, MDX, route-only utilities) should stay behind a lazy import.
+Heavy deps (charts, MDX, route-only utilities) should stay behind a lazy import. The home-page bundle is the one to watch — anything eager gets loaded before first paint.
