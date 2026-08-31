@@ -1,4 +1,11 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { personal } from "@/data/personal";
@@ -16,14 +23,34 @@ const H1_WORDS: { text: string; italic?: boolean }[] = [
 export default function Hero() {
   const reduce = useReducedMotion();
 
+  const tiltRef = useRef<HTMLDivElement | null>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 120, damping: 15 });
+  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 120, damping: 15 });
+
+  const onPhotoMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const el = tiltRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+  const onPhotoLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
   return (
     <section className="relative pt-36 pb-16 sm:pt-40 sm:pb-24 md:pt-48 md:pb-32 px-5 sm:px-8 overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute -top-24 -left-20 w-[520px] h-[520px] rounded-full bg-accent-soft opacity-40 blur-3xl" />
-        <div className="absolute top-40 right-[-140px] w-[440px] h-[440px] rounded-full bg-bg-elev opacity-70 blur-3xl" />
+        <div className="absolute -top-24 -left-20 w-[520px] h-[520px] rounded-full bg-accent-soft opacity-40 blur-3xl motion-safe:animate-drift-a" />
+        <div className="absolute top-40 right-[-140px] w-[440px] h-[440px] rounded-full bg-bg-elev opacity-70 blur-3xl motion-safe:animate-drift-b" />
+        <div className="absolute inset-0 grain opacity-[0.12] mix-blend-multiply" />
       </div>
 
       <div className="max-w-6xl mx-auto">
@@ -33,10 +60,14 @@ export default function Hero() {
               initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm text-ink-faint mb-6 tracking-wide font-sans flex items-center gap-2 flex-wrap"
+              className="text-base sm:text-lg text-ink-soft mb-6 tracking-wide font-sans flex items-center gap-2 flex-wrap"
             >
-              <span>Today:</span>
-              <RotatingText items={personal.roles} className="text-ink font-medium" />
+              <span className="uppercase text-xs sm:text-sm tracking-[0.18em] text-accent font-medium">Today</span>
+              <span className="hidden sm:inline text-ink-faint">/</span>
+              <RotatingText
+                items={personal.roles}
+                className="text-ink font-medium font-display italic"
+              />
             </motion.p>
 
             <h1 className="font-display font-medium text-display-xl text-ink mb-8 leading-[1.05]">
@@ -107,9 +138,15 @@ export default function Hero() {
             initial={reduce ? false : { opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="order-1 md:order-2 mx-auto md:mx-0"
+            className="order-1 md:order-2 mx-auto md:mx-0 [perspective:1000px]"
           >
-            <div className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-64 md:h-80 lg:w-72 lg:h-96 rounded-2xl overflow-hidden bg-accent-soft border border-rule shadow-[0_20px_60px_-30px_rgba(11,25,48,0.35)]">
+            <motion.div
+              ref={tiltRef}
+              onMouseMove={onPhotoMove}
+              onMouseLeave={onPhotoLeave}
+              style={reduce ? undefined : { rotateY: rotY, rotateX: rotX, transformStyle: "preserve-3d" }}
+              className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-64 md:h-80 lg:w-72 lg:h-96 rounded-2xl overflow-hidden bg-accent-soft border border-rule shadow-[0_20px_60px_-30px_rgba(11,25,48,0.35)] will-change-transform"
+            >
               <img
                 src="/sri.jpg"
                 alt={personal.name}
@@ -118,7 +155,11 @@ export default function Hero() {
                 }}
                 className="w-full h-full object-cover"
               />
-            </div>
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
+              />
+            </motion.div>
             <p className="mt-4 text-xs text-ink-faint text-center md:text-right font-medium">
               {personal.location}
             </p>
