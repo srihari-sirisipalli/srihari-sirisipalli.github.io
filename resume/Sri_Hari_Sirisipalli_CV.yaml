@@ -106,27 +106,14 @@ cv:
           - "CGPA 7.5. Coursework: Linear Algebra, Probability & Statistics, Data Structures, Big Data Computing, Advanced Data Analytics, Time-Series Forecasting, GPU Programming, Computer-Aided Engineering Design."
 
 design:
-  theme: classic
+  theme: sb2nov
   page:
     size: us-letter
     top_margin: 0.5in
     bottom_margin: 0.5in
-    left_margin: 0.6in
-    right_margin: 0.6in
-  colors:
-    name: rgb(11, 25, 48)
-    section_titles: rgb(11, 25, 48)
-    connections: rgb(30, 30, 30)
-    links: rgb(176, 74, 42)
+    left_margin: 0.5in
+    right_margin: 0.5in
   typography:
-    font_family:
-      body: Source Sans 3
-      name: Source Sans 3
-      headline: Source Sans 3
-      connections: Source Sans 3
-      section_titles: Source Sans 3
     font_size:
       body: 10pt
     line_spacing: 0.55em
-    bold:
-      section_titles: true
