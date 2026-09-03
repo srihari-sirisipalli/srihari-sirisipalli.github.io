@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
 cv:
   name: Sri Hari Sirisipalli
-  headline: Lead Engineer & AI Systems Engineer — End-to-End
+  headline: Lead Engineer & AI Systems Engineer
   location: Visakhapatnam, India
   email: sriharisirisipalli0@gmail.com
   website: https://srihari-sirisipalli.github.io
@@ -13,27 +13,57 @@ cv:
 
   sections:
     summary:
-      - "Lead Engineer and AI Systems Engineer with 3+ years across AI systems, computer vision, generative AI, digital twins, and industry software, delivered end to end from concept to production. Fractional CTO at Openct. Currently leading engineering on an Autonomous Underwater Vehicle (AUV) programme. Peer-reviewed co-author on adaptive multi-UAV swarm control (Springer Nature, 2026). Deep engineering across CFD, FEA, and reliability plus cloud, DevOps, and product delivery. Marine, offshore, and naval domain expertise (IMO, SOLAS, IACS, DNV-GL)."
+      - "Lead Engineer and AI Systems Engineer with 3+ years shipping AI systems, computer vision, generative AI, digital twins, and industry software end to end. Fractional CTO at Openct; currently leading engineering on an Autonomous Underwater Vehicle (AUV) programme. Co-author on peer-reviewed multi-UAV swarm control paper (Discover Vehicles, Springer Nature, 2026). Deep engineering across CFD, FEA, and reliability, plus cloud, DevOps, and product delivery."
 
-    skills:
-      - label: "AI, ML & GenAI"
-        details: "PyTorch, TensorFlow, Scikit-learn, XGBoost, LightGBM, Hugging Face Transformers, ONNX, LangChain, LlamaIndex, RAG, FAISS, ChromaDB, Ollama, vLLM, Whisper, Physics-Informed NNs, OOD Detection, SHAP"
-      - label: "Computer Vision"
-        details: "OpenCV, YOLO, BoT-SORT, SimCLR, ResNet, Tesseract, MediaPipe, Multi-View Embeddings, Visual Similarity Search"
-      - label: "Digital Twins & Simulation"
-        details: "CFD (ANSYS Fluent, OpenFOAM, k-omega SST), FEA (ANSYS APDL, ANSYS Mechanical, custom Python), Reliability (OpenTURNS), DOE, Latin Hypercube, SALib, Optuna, PyMoo"
-      - label: "Engineering CAD/CAE"
-        details: "ANSYS Fluent, ANSYS APDL, ANSYS Mechanical, OpenFOAM, Bentley MOSES, Autodesk Inventor, SolidWorks, FreeCAD, Fusion 360, AutoCAD, Maxsurf, Rhino"
-      - label: "Web, Mobile & Apps"
-        details: "React, React Native, Next.js, TypeScript, Vite, Tailwind CSS, Flutter, Dart, FastAPI, Django, WebSockets, HTMX, PyQt5/6, Streamlit"
-      - label: "Backend & Cloud"
-        details: "AWS (EC2, Lambda, S3, SQS, IAM), DigitalOcean, GCP, Redis, PostgreSQL, MySQL, Terraform, Docker, GitHub Actions, Nginx"
-      - label: "Data Engineering"
-        details: "PySpark, Hadoop MapReduce, ETL, NumPy, SciPy, Pandas, Polars, Apache Airflow, Prometheus, Grafana, MLflow, Weights & Biases"
-      - label: "Programming Languages"
-        details: "Python, TypeScript, JavaScript, Dart, C++, MATLAB, SQL, Bash, Java, Go, C"
-      - label: "Marine, Offshore & Naval"
-        details: "Naval Architecture, Ship Design, Offshore Structures, AUV Systems, Hydrodynamics, Seakeeping, Mooring, Stability, IMO IS Code, SOLAS, IACS, DNV-GL"
+    experience:
+      - company: Openct
+        position: Fractional CTO
+        start_date: 2026-02
+        end_date: present
+        location: Remote
+        highlights:
+          - "Own architecture, code review, hiring input, and delivery cadence across the full product."
+          - "Rebuilding Flutter mobile app and openct.co website end to end; new design system, IA, and content."
+          - "Architected new backend on DigitalOcean, Redis, and PostgreSQL. Integrated payments, comms, and analytics; owning CI/CD, observability, and incident response."
+
+      - company: Independent Systems Engineering
+        position: Lead Engineer & AI Systems Engineer
+        start_date: 2023-06
+        end_date: present
+        location: Remote
+        highlights:
+          - "**AUV programme** — Leading engineering on a sub-100 m body-of-revolution Autonomous Underwater Vehicle (CFRP hull, vectored thruster, autonomous survey). Requirements-driven MBSE + V-model with FMEA, concept to delivery."
+          - "**Digital twins** — Offshore riser fatigue and motion twin: R^2 0.9992 on significant wave height across 88,560 sea states and 40,000+ ML experiments. Also delivered mooring, battery, and ship emergency-response twins."
+          - "**GenAI & LLMs** — Shipped real-time offline 3D AI avatar (Whisper, Ollama, LangChain, WebSockets, Three.js): 75% STT and 52% TTS latency reduction. Built DocForge, offline document intelligence with RAG over technical PDFs."
+          - "**Computer vision** — Multi-view cattle biometric retrieval on 100,000+ images (SimCLR, FAISS, 20 distributed workers). Building 11-feature CV stack + live NOC dashboard for SCCL mining."
+          - "**Engineering software** — Built PyNAOS pure-Python FEA engine (593 tests, 98.6% coverage), NavalArch Studio ship-design suite (Maxsurf-validated, 4,759 t match), and MOSES DOE platform generating 15,000 cases from 80 parameters."
+
+      - company: Pangeon
+        position: Software Engineer, LLM & Cloud Infrastructure
+        start_date: 2024-03
+        end_date: 2026-08
+        location: Remote (Part-time)
+        highlights:
+          - "Built patent similarity + prior-art LLM system for Intellipat: 1,000+ daily similarity evaluations in production."
+          - "Re-architected compute from EC2 to AWS Lambda: 30% infra cost reduction, 5-7x faster batch completion."
+          - "Provisioned reproducible AWS infrastructure with Terraform across accounts; built async multiprocessing framework."
+
+      - company: Sas2Py
+        position: Data Engineer
+        start_date: 2023-03
+        end_date: 2023-06
+        location: Full-time
+        highlights:
+          - "Led migration of legacy SAS data pipelines to PySpark; 99%+ functional parity on validation."
+          - "Modelled job dependency graphs to eliminate scheduling bottlenecks and optimise distributed execution."
+
+      - company: Corteva Agriscience
+        position: Machine Learning Intern
+        start_date: 2022-07
+        end_date: 2022-12
+        location: Remote
+        highlights:
+          - "Converted TensorFlow and PyTorch models to ONNX; optimised inference via structured pruning and post-training quantisation."
 
     publications:
       - title: "Adaptive dual mode operational swarm control for resilient asset defense under communication jamming"
@@ -46,127 +76,24 @@ cv:
           - "*Sri Hari Sirisipalli*"
           - Giri Rajasekhar Gunnu
         doi: 10.1007/s44465-026-00041-0
-        url: https://doi.org/10.1007/s44465-026-00041-0
         journal: "Discover Vehicles, 2, 34 (Springer Nature). Peer-reviewed, open access."
-        date: 2026-08-31
+        date: 2026-08
 
-    experience:
-      - company: Openct
-        position: Fractional CTO
-        start_date: 2026-02
-        end_date: present
-        location: Remote
-        highlights:
-          - "Embedded as Fractional CTO leading product audit, feature roadmap, complete openct.co website redesign, backend rebuild, and Flutter mobile rebuild."
-          - "Delivered end-to-end redesign of openct.co with new design system, information architecture, and content flow."
-          - "Rebuilding the Openct Flutter mobile app end to end with new architecture, state management, and design system."
-          - "Architected new backend from scratch on DigitalOcean, Redis, and PostgreSQL. Integrated third-party payment, communication, and analytics services."
-          - "Set up CI/CD for mobile and backend; own observability, incident response, and deployment automation."
-          - "Own architecture decisions, hiring input, code review, engineering standards, and product-engineering delivery cadence."
-
-      - company: Independent Systems Engineering
-        position: Lead Engineer & AI Systems Engineer
-        start_date: 2023-06
-        end_date: present
-        location: Remote
-        summary: "Independent engineering practice building end-to-end systems across AI, digital twins, apps, backend, cloud, and computer vision. Also leading engineering teams on marine, offshore, and naval design projects."
-        highlights:
-          - "**AI/ML & GenAI** — Designed and shipped RAG systems, embeddings, semantic retrieval, and offline LLM stacks. Deployed real-time offline 3D AI avatar (Whisper, Ollama, LangChain, WebSockets, Three.js) with 75% STT and 52% TTS latency reduction. Built DocForge, offline document intelligence for engineering and compliance teams. Delivered Ship Recycling Expert System spanning HKC, Basel, EU SRR, and ILO compliance across a 204-activity workflow DAG with 7 report types."
-          - "**Computer Vision** — Built multi-view cattle biometric retrieval on 100,000+ images using SimCLR embeddings, FAISS multi-index, and 20 distributed worker processes. Building end-to-end computer vision for SCCL mining operations: 11 detection features and a live Network Operations Centre dashboard."
-          - "**Digital Twins & Simulation** — Built an offshore riser fatigue and motion digital twin: R^2 0.9992 on significant wave height across 88,560 simulated sea states and 40,000+ ML experiments. Delivered mooring, battery, and ship emergency-response digital twins. Built MOSES sea-transport DOE platform: stratified Latin Hypercube over 4 ballast zones producing 15,000 DOE cases from 80 parameters. Built NavalArch Studio: 13 domain subpackages, ~450 tests, Maxsurf-validated (4,759 t match). Built PyNAOS pure-Python FEA engine: 593 tests at 98.6% coverage, six analysis drivers, custom Skyline LDLT solver."
-          - "**Reliability & ML for Engineering R&D** — Built Reliability Analysis Workbench for AUV propulsion structural reliability (OpenTURNS, DOE, ML surrogates over CFD and FEA). Built multi-input DC-DC converter surrogate and inverse-design system: physics-informed network with 5-layer OOD gate, ~10^4 inference speedup vs full simulation."
-          - "**Apps & Platforms** — Shipped zapstays.in (live production): ~9,000 LOC PHP 8, 50 pages, 60 API endpoints, 20+ database tables, real-time chat, Google OAuth."
-          - "**Marine, Offshore & Naval** — Lead engineering teams on ship, offshore, and naval design projects. Hydrostatics, stability, seakeeping, damage. Offshore platforms, jack-ups, risers, mooring, gangways. Class work against IMO IS Code, SOLAS, IACS, and DNV-GL."
-          - "**AUV & Underwater Systems** — Lead an engineering team on Autonomous Underwater Vehicle design and development: sub-100 m class body-of-revolution vehicle, CFRP pressure hull, vectored thruster, autonomous survey missions. Requirements-driven MBSE + V-model with FMEA, from concept through vehicle delivery."
-
-      - company: Pangeon
-        position: Software Engineer, LLM & Cloud Infrastructure
-        start_date: 2024-03
-        end_date: 2026-08
-        location: Remote (Part-time)
-        highlights:
-          - "Built patent similarity and prior-art LLM system at production scale for Intellipat, supporting 1,000+ daily similarity evaluations."
-          - "Integrated embedding-driven retrieval with LLM semantic scoring for automated prior-art ranking."
-          - "Re-architected compute workloads from EC2 to AWS Lambda: 30% infrastructure cost reduction and 5–7x faster batch completion."
-          - "Provisioned reproducible AWS infrastructure with Terraform across accounts for consistent cross-account deployments."
-          - "Built async and multiprocessing framework for high-throughput evaluation, plus a custom Terraform GUI for AWS resource management."
-
-      - company: Agritech Startup
-        position: AI/ML Advisor
-        start_date: 2025-03
-        end_date: 2025-08
-        location: Remote
-        highlights:
-          - "Benchmarked commercial (OpenAI, Anthropic) and open-source LLMs (LLaMA, Mistral) for agriculture QA."
-          - "Evaluated bilingual answering (English and Telugu) for Andhra agriculture use cases."
-          - "Designed STT fine-tuning pipeline covering audio collection, transcription, diarization, and dataset preparation."
-
-      - company: Sas2Py
-        position: Data Engineer
-        start_date: 2023-03
-        end_date: 2023-06
-        location: Full-time
-        highlights:
-          - "Led migration of legacy SAS data pipelines to PySpark; achieved 99%+ functional parity on validation."
-          - "Modelled job dependency graphs to eliminate scheduling bottlenecks and optimise distributed execution."
-
-      - company: Corteva Agriscience
-        position: Machine Learning Intern
-        start_date: 2022-07
-        end_date: 2022-12
-        location: Hyderabad, India (Remote)
-        highlights:
-          - "Converted TensorFlow and PyTorch models to ONNX for cross-platform deployment."
-          - "Optimised inference via structured pruning and post-training quantisation."
-          - "Validated numerical consistency across model formats for reliable production deployment."
-
-      - company: Dojima Networks
-        position: Software Engineer Intern
-        start_date: 2022-06
-        end_date: 2022-12
-        location: Bangalore, India (Remote)
-        highlights:
-          - "Integrated Polkadot ecosystem components for cross-chain interoperability."
-          - "Implemented cross-chain communication workflows for transaction routing and state synchronisation."
-          - "Deployed Prometheus and Grafana monitoring stack for real-time API observability."
-
-    projects:
-      - name: "Autonomous Underwater Vehicle (AUV) — Design & Development"
-        date: 2024–present
-        location: "Engineering Lead"
-        highlights:
-          - "Sub-100 m class body-of-revolution vehicle: CFRP pressure hull, vectored thruster, autonomous survey missions."
-          - "Requirements-driven MBSE and V-model with FMEA; mechanical, structural, propulsion, and systems work from concept through vehicle delivery."
-
-      - name: "Offshore Riser Digital Twin — Motion & Fatigue"
-        date: 2024–2025
-        highlights:
-          - "Coupled hydrodynamics (Bentley MOSES), FEA (custom Python + ANSYS APDL), and reliability layer."
-          - "Live twin ingests measured motion and current data, updates fatigue budget in real time, flags risk components."
-
-      - name: "DocForge — Offline Document Intelligence"
-        date: 2025
-        highlights:
-          - "Local LLMs and embeddings, zero cloud round-trip. RAG over technical PDFs, patent corpora, long specs."
-          - "Python, LangChain, ChromaDB, React front end."
-
-      - name: "Real-Time Offline 3D AI Avatar (deployed)"
-        date: 2024
-        highlights:
-          - "Fully offline 3D agent with 75% STT and 52% TTS latency reduction."
-          - "Whisper, Ollama, LangChain, WebSockets, Three.js."
-
-      - name: "PyNAOS — Pure-Python FEA Engine for Offshore Structures"
-        date: 2024
-        highlights:
-          - "6 analysis drivers, 3D Timoshenko beam elements with P-Delta, custom Skyline LDLT solver, PyQt5 workstation."
-          - "593 tests at 98.63% coverage."
-
-      - name: "NavalArch Studio — Ship Design & Stability Suite"
-        date: 2023–2024
-        highlights:
-          - "13 domain subpackages, ~450 tests, Maxsurf-validated hydrostatics."
-          - "IMO / SOLAS / IACS / DNV-GL rule integration."
+    skills:
+      - label: "AI, ML & GenAI"
+        details: "PyTorch, TensorFlow, XGBoost, LangChain, LlamaIndex, RAG, FAISS, ChromaDB, Ollama, vLLM, Whisper, Hugging Face, ONNX, Physics-Informed NNs"
+      - label: "Computer Vision"
+        details: "OpenCV, YOLO, BoT-SORT, SimCLR, ResNet, Tesseract, MediaPipe, multi-view embeddings"
+      - label: "Digital Twins & Simulation"
+        details: "CFD (ANSYS Fluent, OpenFOAM), FEA (ANSYS APDL, ANSYS Mechanical, custom Python), Bentley MOSES, OpenTURNS, DOE, Latin Hypercube, Optuna, SALib"
+      - label: "Backend, Cloud & DevOps"
+        details: "FastAPI, Django, Node.js, PostgreSQL, Redis, AWS (Lambda, EC2, S3, SQS, IAM), DigitalOcean, GCP, Docker, Terraform, GitHub Actions"
+      - label: "Web, Mobile & Apps"
+        details: "React, Next.js, TypeScript, Tailwind, Flutter, Dart, PyQt5/6, Streamlit, WebSockets"
+      - label: "Programming Languages"
+        details: "Python, TypeScript, JavaScript, Dart, C++, MATLAB, SQL, Bash, Go, Java"
+      - label: "Marine, Offshore & Naval"
+        details: "Naval architecture, ship design, offshore structures, AUV systems, hydrodynamics, seakeeping, IMO IS Code, SOLAS, IACS, DNV-GL"
 
     education:
       - institution: Mahindra University
@@ -176,24 +103,30 @@ cv:
         end_date: 2022-06
         location: Hyderabad, India
         highlights:
-          - "CGPA 7.5"
-          - "Relevant coursework: Linear Algebra & Matrices, Probability & Statistics, Data Structures, Big Data Computing, Advanced Data Analytics, Time-Series Forecasting, GPU Programming, Computer-Aided Engineering Design."
-          - "Zenith Science Club core team (MU Research Symposium 2020); AERO Sports Meet volunteer (2019–2022)."
-
-    leadership_and_activities:
-      - bullet: "**CODEIAM Mentor (Jul 2024)** — Mentored 3 teams at Andhra University hackathon; 2 teams ranked top 5 of 40."
-      - bullet: "**AERO Sports Meet (2019–2022)** — Volunteer and Security team for annual campus events at Mahindra University."
-      - bullet: "**Zenith Science Club (2019–2022)** — Core team for MU Research Symposium 2020."
+          - "CGPA 7.5. Coursework: Linear Algebra, Probability & Statistics, Data Structures, Big Data Computing, Advanced Data Analytics, Time-Series Forecasting, GPU Programming, Computer-Aided Engineering Design."
 
 design:
-  theme: engineeringresumes
+  theme: classic
   page:
     size: us-letter
     top_margin: 0.5in
     bottom_margin: 0.5in
     left_margin: 0.6in
     right_margin: 0.6in
+  colors:
+    name: rgb(11, 25, 48)
+    section_titles: rgb(11, 25, 48)
+    connections: rgb(30, 30, 30)
+    links: rgb(176, 74, 42)
   typography:
+    font_family:
+      body: Source Sans 3
+      name: Source Sans 3
+      headline: Source Sans 3
+      connections: Source Sans 3
+      section_titles: Source Sans 3
     font_size:
       body: 10pt
-    line_spacing: 0.6em
+    line_spacing: 0.55em
+    bold:
+      section_titles: true
