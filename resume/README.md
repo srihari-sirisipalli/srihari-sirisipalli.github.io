@@ -2,13 +2,15 @@
 
 `resume.json` is the source of truth. It follows the [JSON Resume](https://jsonresume.org) open-source schema (v1.0.0) — the standard for open-source resumes.
 
-Rendered with [resumed](https://github.com/rbardini/resumed) and [jsonresume-theme-standard-resume](https://www.npmjs.com/package/jsonresume-theme-standard-resume) into a print-ready PDF.
+Rendered with [resumed](https://github.com/rbardini/resumed) and [jsonresume-theme-onepage-plus](https://www.npmjs.com/package/jsonresume-theme-onepage-plus) into a print-ready PDF. Onepage-plus was picked because it renders every JSON Resume section correctly (Skills, Publications, Projects, Volunteer, contact URLs), unlike some other themes that silently drop sections.
+
+Content in `resume.json` has been reviewed by a 7-persona panel (ATS parser, senior tech recruiter, engineering hiring manager, copyeditor, peer engineer, startup CEO, CTO/VP Eng) and iterated to address their findings.
 
 ## Regenerate the PDF
 
 ```bash
-npm install --no-save resumed puppeteer jsonresume-theme-standard-resume
-npx resumed export resume/resume.json --theme jsonresume-theme-standard-resume --output resume/out.pdf
+npm install --no-save resumed puppeteer jsonresume-theme-onepage-plus
+npx resumed export resume/resume.json --theme jsonresume-theme-onepage-plus --output resume/out.pdf
 cp resume/out.pdf client/public/Sri_Hari_Sirisipalli_Resume.pdf
 cp resume/out.pdf Sri_Hari_Sirisipalli_Resume.pdf
 ```

@@ -16,7 +16,7 @@ There is no test runner and no lint script configured. Type errors fail `build`.
 
 ## Resume artifacts
 
-Source of truth is `resume/resume.json` — [JSON Resume](https://jsonresume.org) schema v1.0.0. Rendered with [`resumed`](https://github.com/rbardini/resumed) + `jsonresume-theme-standard-resume` (installed on demand, not saved to package.json). Regenerate per `resume/README.md`. Deployed PDF at `client/public/Sri_Hari_Sirisipalli_Resume.pdf`; `Sri_Hari_Sirisipalli_Resume.pdf` at repo root and `Sri_Hari_Sirisipalli_Resume.md` are secondary artifacts kept for direct-download convenience. Publications list also lives in `client/src/data/publications.ts` for the site's `/research` page.
+Source of truth is `resume/resume.json` — [JSON Resume](https://jsonresume.org) schema v1.0.0. Rendered with [`resumed`](https://github.com/rbardini/resumed) + `jsonresume-theme-onepage-plus` (installed on demand, not saved to package.json). Regenerate per `resume/README.md`. Deployed PDF at `client/public/Sri_Hari_Sirisipalli_Resume.pdf`; `Sri_Hari_Sirisipalli_Resume.pdf` at repo root and `Sri_Hari_Sirisipalli_Resume.md` are secondary artifacts kept for direct-download convenience. Publications list also lives in `client/src/data/publications.ts` for the site's `/research` page.
 
 ## Ignore these stale files at the repo root
 
