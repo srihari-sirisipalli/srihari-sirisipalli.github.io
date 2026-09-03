@@ -1,19 +1,26 @@
 # Resume source
 
-`Sri_Hari_Sirisipalli_CV.yaml` is the single source of truth. Rendered with [RenderCV](https://rendercv.com), theme `engineeringresumes` (Typst under the hood — proper industry typography, ATS-clean layout).
+`resume.json` is the source of truth. It follows the [JSON Resume](https://jsonresume.org) open-source schema (v1.0.0) — the standard for open-source resumes.
+
+Rendered with [resumed](https://github.com/rbardini/resumed) and [jsonresume-theme-standard-resume](https://www.npmjs.com/package/jsonresume-theme-standard-resume) into a print-ready PDF.
 
 ## Regenerate the PDF
 
 ```bash
-pip install "rendercv[full]"
-cd resume
-rendercv render Sri_Hari_Sirisipalli_CV.yaml
-cp rendercv_output/Sri_Hari_Sirisipalli_CV.pdf ../client/public/Sri_Hari_Sirisipalli_Resume.pdf
-cp rendercv_output/Sri_Hari_Sirisipalli_CV.pdf ../Sri_Hari_Sirisipalli_Resume.pdf
+npm install --no-save resumed puppeteer jsonresume-theme-standard-resume
+npx resumed export resume/resume.json --theme jsonresume-theme-standard-resume --output resume/out.pdf
+cp resume/out.pdf client/public/Sri_Hari_Sirisipalli_Resume.pdf
+cp resume/out.pdf Sri_Hari_Sirisipalli_Resume.pdf
 ```
 
-The deployed PDF at `client/public/Sri_Hari_Sirisipalli_Resume.pdf` is served by GitHub Pages at `/Sri_Hari_Sirisipalli_Resume.pdf`. The root-level PDF is kept in sync for direct downloads from the repo.
+The deployed PDF at `client/public/Sri_Hari_Sirisipalli_Resume.pdf` is served by GitHub Pages at `/Sri_Hari_Sirisipalli_Resume.pdf`.
 
-## Edit workflow
+## Swap themes
 
-Edit `Sri_Hari_Sirisipalli_CV.yaml`, run the render command above, commit the YAML and both PDFs together.
+Any [JSON Resume theme](https://jsonresume.org/themes) works. Install a different one and change the `--theme` flag:
+
+- `jsonresume-theme-even` — one-column modern with sidebar labels
+- `jsonresume-theme-elegant` — traditional single-column
+- `jsonresume-theme-macchiato` — colored sidebar, modern
+- `jsonresume-theme-onepage-plus` — compact one-page
+- `jsonresume-theme-standard-resume` — clean minimalist (current)

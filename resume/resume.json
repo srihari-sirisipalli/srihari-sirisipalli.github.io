@@ -1,0 +1,270 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Sri Hari Sirisipalli",
+    "label": "Lead Engineer & AI Systems Engineer",
+    "email": "sriharisirisipalli0@gmail.com",
+    "url": "https://srihari-sirisipalli.github.io",
+    "summary": "Lead Engineer and AI Systems Engineer with 3+ years shipping AI systems, computer vision, generative AI, digital twins, and industry software end to end from concept to production. Fractional CTO at Openct; currently leading engineering on an Autonomous Underwater Vehicle (AUV) programme. Co-author on peer-reviewed multi-UAV swarm control paper (Discover Vehicles, Springer Nature, 2026). Deep engineering across CFD, FEA, and reliability, plus cloud, DevOps, and product delivery. Marine, offshore, and naval domain expertise (IMO, SOLAS, IACS, DNV-GL).",
+    "location": {
+      "city": "Visakhapatnam",
+      "region": "Andhra Pradesh",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      { "network": "LinkedIn", "username": "sri-hari-sirisipalli", "url": "https://www.linkedin.com/in/sri-hari-sirisipalli/" },
+      { "network": "GitHub", "username": "srihari-sirisipalli", "url": "https://github.com/srihari-sirisipalli" },
+      { "network": "Calendly", "username": "sriharisirisipalli0", "url": "https://calendly.com/sriharisirisipalli0" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Openct",
+      "position": "Fractional CTO",
+      "location": "Remote",
+      "startDate": "2026-02-01",
+      "summary": "Embedded as Fractional CTO leading product audit, feature roadmap, complete openct.co website redesign, backend rebuild, and Flutter mobile app rebuild.",
+      "highlights": [
+        "Delivered end-to-end redesign of openct.co website with new design system, information architecture, and content flow.",
+        "Rebuilding the Openct Flutter mobile app end to end with new architecture, state management, and design system.",
+        "Architected new backend from scratch on DigitalOcean, Redis, and PostgreSQL. Integrated third-party payment, communication, and analytics services.",
+        "Set up CI/CD for mobile and backend; own observability, incident response, and deployment automation.",
+        "Own architecture decisions, hiring input, code review, engineering standards, and product-engineering delivery cadence."
+      ]
+    },
+    {
+      "name": "Independent Systems Engineering",
+      "position": "Lead Engineer & AI Systems Engineer",
+      "location": "Remote (Freelance)",
+      "startDate": "2023-06-01",
+      "summary": "Independent engineering practice building end-to-end systems across AI, digital twins, apps, backend, cloud, and computer vision. Also leading engineering teams on marine, offshore, and naval design projects.",
+      "highlights": [
+        "AI/ML & GenAI — Designed and shipped RAG systems, embeddings, semantic retrieval, and offline LLM stacks. Deployed real-time offline 3D AI avatar (Whisper, Ollama, LangChain, WebSockets, Three.js) with 75% STT and 52% TTS latency reduction. Built DocForge, offline document intelligence for engineering and compliance teams. Delivered Ship Recycling Expert System covering HKC, Basel Convention, EU SRR, and ILO compliance across a 204-activity workflow DAG with 7 PDF report types.",
+        "Computer Vision — Built multi-view cattle biometric retrieval on 100,000+ images using SimCLR embeddings, FAISS multi-index, and 20 distributed worker processes. Building end-to-end computer vision for SCCL mining operations: 11 detection features and a live Network Operations Centre (NOC) dashboard.",
+        "Digital Twins & Simulation — Built offshore riser fatigue and motion twin: R² 0.9992 on significant wave height across 88,560 sea states and 40,000+ ML experiments. Delivered mooring, battery, and ship emergency-response twins. Built MOSES sea-transport DOE platform: stratified Latin Hypercube over 4 ballast zones producing 15,000 DOE cases from 80 parameters. Built NavalArch Studio: 13 domain subpackages, ~450 tests, Maxsurf-validated (4,759 t match). Built PyNAOS pure-Python FEA engine: 593 tests at 98.6% coverage, six analysis drivers, custom Skyline LDLT solver.",
+        "Reliability & ML for Engineering R&D — Built Reliability Analysis Workbench for AUV propulsion structural reliability (OpenTURNS, DOE, ML surrogates over CFD and FEA). Built multi-input DC-DC converter surrogate + inverse-design system: physics-informed network with 5-layer OOD gate, ~10⁴ inference speedup vs full simulation. Built vibration diagnostics rule engine (ISO 10816): 13 rules, 30+ features, PyQt5 workflow.",
+        "Apps & Platforms — Shipped zapstays.in (live production): ~9,000 LOC PHP 8, 50 pages, 60 API endpoints, 20+ database tables, real-time chat, Google OAuth, admin power-tools. Building VHop nightlife platform.",
+        "Backend & Cloud — Delivered production workloads on AWS (Lambda, EC2, S3, SQS, IAM), DigitalOcean, Redis, PostgreSQL. Terraform, Docker, CI/CD. Async and multiprocessing pipelines for high-throughput workloads.",
+        "Marine, Offshore & Naval Engineering — Lead engineering teams on ship, offshore, and naval design projects. Hydrostatics, stability, seakeeping, damage. Offshore platforms, jack-ups, risers, mooring, gangways, planning craft, service boats. Class work against IMO IS Code, SOLAS, IACS, DNV-GL.",
+        "AUV & Underwater Systems — Lead an engineering team on Autonomous Underwater Vehicle (AUV) design and development: sub-100 m class body-of-revolution vehicle, CFRP pressure hull, vectored thruster, autonomous survey missions. Requirements-driven MBSE + V-model with FMEA, from concept and pre-feasibility through vehicle delivery."
+      ]
+    },
+    {
+      "name": "Pangeon",
+      "position": "Software Engineer, LLM & Cloud Infrastructure",
+      "location": "Remote (Part-time)",
+      "startDate": "2024-03-01",
+      "endDate": "2026-08-31",
+      "highlights": [
+        "Built patent similarity + prior-art LLM system at production scale for Intellipat (Pangeon portfolio startup), supporting 1,000+ daily similarity evaluations.",
+        "Integrated embedding-driven retrieval with LLM semantic scoring for automated prior-art ranking.",
+        "Re-architected compute workloads from EC2 to AWS Lambda: 30% infrastructure cost reduction, 5–7× faster batch completion.",
+        "Provisioned reproducible AWS infrastructure with Terraform across accounts for consistent cross-account deployments.",
+        "Built async + multiprocessing framework for high-throughput evaluation; built custom Terraform GUI for AWS resource management."
+      ]
+    },
+    {
+      "name": "Agritech Startup",
+      "position": "AI/ML Advisor",
+      "location": "Remote",
+      "startDate": "2025-03-01",
+      "endDate": "2025-08-31",
+      "highlights": [
+        "Benchmarked commercial (OpenAI, Anthropic) and open-source LLMs (LLaMA, Mistral) for agriculture QA.",
+        "Evaluated bilingual answering (English and Telugu) for Andhra agriculture use cases.",
+        "Designed STT fine-tuning pipeline covering audio collection, transcription, diarization, and dataset preparation."
+      ]
+    },
+    {
+      "name": "Sas2Py",
+      "position": "Data Engineer",
+      "location": "Full-time",
+      "startDate": "2023-03-01",
+      "endDate": "2023-06-30",
+      "highlights": [
+        "Led migration of legacy SAS data pipelines to PySpark; 99%+ functional parity on validation.",
+        "Modelled job dependency graphs to eliminate scheduling bottlenecks and optimise distributed execution."
+      ]
+    },
+    {
+      "name": "Corteva Agriscience",
+      "position": "Machine Learning Intern",
+      "location": "Hyderabad, India (Remote)",
+      "startDate": "2022-07-01",
+      "endDate": "2022-12-31",
+      "highlights": [
+        "Converted TensorFlow and PyTorch models to ONNX for cross-platform deployment.",
+        "Optimised inference via structured pruning and post-training quantisation.",
+        "Validated numerical consistency across model formats for reliable production deployment."
+      ]
+    },
+    {
+      "name": "Dojima Networks",
+      "position": "Software Engineer Intern",
+      "location": "Bangalore, India (Remote)",
+      "startDate": "2022-06-01",
+      "endDate": "2022-12-31",
+      "highlights": [
+        "Integrated Polkadot ecosystem components for cross-chain interoperability.",
+        "Implemented cross-chain communication workflows for transaction routing and state synchronisation.",
+        "Deployed Prometheus + Grafana monitoring stack for real-time API observability."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Mahindra University",
+      "area": "Mechanical Engineering",
+      "studyType": "B.Tech",
+      "startDate": "2018-08-01",
+      "endDate": "2022-06-30",
+      "score": "CGPA 7.5",
+      "location": "Hyderabad, India",
+      "courses": [
+        "Linear Algebra & Matrices",
+        "Probability & Statistics",
+        "Data Structures",
+        "Big Data Computing",
+        "Advanced Data Analytics",
+        "Time-Series Forecasting",
+        "GPU Programming",
+        "Computer-Aided Engineering Design"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "name": "Adaptive dual mode operational swarm control for resilient asset defense under communication jamming",
+      "publisher": "Discover Vehicles, 2, 34 (Springer Nature). Peer-reviewed, open access.",
+      "releaseDate": "2026-08-31",
+      "url": "https://doi.org/10.1007/s44465-026-00041-0",
+      "summary": "Co-authored with Hassan, Varma, Bobbadi, Dudaboyina, N. Sirisipalli, and Gunnu. ADMOS: adaptive dual-mode multi-UAV swarm architecture that keeps protecting a critical asset under communication jamming. Combines Covariance Intersection state fusion, hysteresis + dwell-time hybrid supervisor, and 10 Hz higher-order control-barrier-function (HOCBF) safety filter. 84% asset-protection under full jamming vs 42% for the consensus baseline."
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI, Machine Learning & Deep Learning",
+      "keywords": ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "LightGBM", "Hugging Face Transformers", "ONNX", "Physics-Informed Neural Networks", "OOD Detection", "SHAP", "Feature Engineering", "Model Optimization", "Surrogate Modeling"]
+    },
+    {
+      "name": "Generative AI & LLMs",
+      "keywords": ["LangChain", "LlamaIndex", "RAG (Retrieval-Augmented Generation)", "FAISS", "ChromaDB", "Vector Databases", "Embedding Models", "Ollama", "vLLM", "Whisper (STT)", "Prompt Engineering", "Offline LLM Stacks"]
+    },
+    {
+      "name": "Computer Vision",
+      "keywords": ["OpenCV", "YOLO", "BoT-SORT", "SimCLR", "ResNet", "Tesseract", "MediaPipe", "Multi-View Embeddings", "Visual Similarity Search", "Ranking Fusion"]
+    },
+    {
+      "name": "Digital Twins & Simulation",
+      "keywords": ["CFD (ANSYS Fluent, OpenFOAM, k-omega SST)", "FEA (ANSYS APDL, ANSYS Mechanical, custom Python engine)", "Bentley MOSES (hydrodynamics)", "OpenTURNS (reliability)", "Design of Experiments (DOE)", "Latin Hypercube Sampling", "SALib", "Optuna", "PyMoo"]
+    },
+    {
+      "name": "Engineering CAD/CAE",
+      "keywords": ["ANSYS Fluent", "ANSYS APDL", "ANSYS Mechanical", "OpenFOAM", "Bentley MOSES", "Autodesk Inventor", "SolidWorks", "FreeCAD", "Fusion 360", "AutoCAD", "Maxsurf", "Rhino"]
+    },
+    {
+      "name": "Web, Mobile & Apps",
+      "keywords": ["React", "React Native", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Flutter", "Dart", "FastAPI", "Django", "WebSockets", "HTMX", "PyQt5", "PyQt6", "Streamlit"]
+    },
+    {
+      "name": "Backend & Cloud",
+      "keywords": ["AWS (EC2, Lambda, S3, SQS, IAM)", "DigitalOcean", "Google Cloud Platform", "Redis", "PostgreSQL", "MySQL", "SQLite", "Terraform", "Docker", "GitHub Actions", "Nginx"]
+    },
+    {
+      "name": "Data Engineering",
+      "keywords": ["PySpark", "Hadoop MapReduce", "ETL Pipelines", "NumPy", "SciPy", "Pandas", "Polars", "Apache Airflow", "Prometheus", "Grafana", "MLflow", "Weights & Biases"]
+    },
+    {
+      "name": "Programming Languages",
+      "keywords": ["Python", "TypeScript", "JavaScript", "Dart", "C++", "MATLAB", "SQL", "Bash", "Go", "Java", "C", "Git", "Linux"]
+    },
+    {
+      "name": "Marine, Offshore & Naval",
+      "keywords": ["Naval Architecture", "Ship Design", "Offshore Structures", "AUV Systems", "Hydrodynamics", "Seakeeping", "Mooring", "Stability", "IMO IS Code", "SOLAS", "IACS", "DNV-GL"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Autonomous Underwater Vehicle (AUV) — Design & Development",
+      "description": "Engineering Lead. Sub-100 m class body-of-revolution vehicle: CFRP pressure hull, vectored thruster, autonomous survey missions. Requirements-driven MBSE + V-model with FMEA. Mechanical, structural, propulsion, and systems work from concept through vehicle delivery.",
+      "startDate": "2024-01-01",
+      "url": "https://srihari-sirisipalli.github.io/work/auv-underwater-vehicle"
+    },
+    {
+      "name": "Openct Product & Platform Rebuild",
+      "description": "Fractional CTO. Complete website redesign, Flutter mobile rebuild, backend on DigitalOcean + Redis + PostgreSQL, third-party integrations, CI/CD, and observability.",
+      "startDate": "2026-02-01",
+      "url": "https://openct.co"
+    },
+    {
+      "name": "Offshore Riser Digital Twin — Motion & Fatigue",
+      "description": "Coupled hydrodynamics (Bentley MOSES), FEA (custom Python + ANSYS APDL), and reliability layer. Live twin ingests measured motion and current data, updates fatigue budget in real time, flags risk components.",
+      "url": "https://srihari-sirisipalli.github.io/work/offshore-digital-twin"
+    },
+    {
+      "name": "DocForge — Offline Document Intelligence",
+      "description": "Local LLMs + embeddings + RAG over technical PDFs, patent corpora, long specifications. Zero cloud round-trip. Python, LangChain, ChromaDB, React front end.",
+      "url": "https://github.com/srihari-sirisipalli/DocForge"
+    },
+    {
+      "name": "Real-Time Offline 3D AI Avatar (deployed)",
+      "description": "Fully offline 3D agent with 75% STT and 52% TTS latency reduction. Whisper, Ollama, LangChain, WebSockets, Three.js."
+    },
+    {
+      "name": "PyNAOS — Pure-Python FEA Engine for Offshore Structures",
+      "description": "6 analysis drivers, 3D Timoshenko beam elements with P-Delta, custom Skyline LDLT solver, PyQt5 workstation. 593 tests at 98.63% coverage."
+    },
+    {
+      "name": "NavalArch Studio — Ship Design & Stability Suite",
+      "description": "13 domain subpackages, ~450 tests, Maxsurf-validated hydrostatics (4,759 t displacement match). IMO / SOLAS / IACS / DNV-GL rule integration."
+    },
+    {
+      "name": "MOSES Sea-Transport DOE Automation Platform",
+      "description": "15,000 DOE cases over 80 parameters. PyQt5 orchestrator. XGBoost/PyTorch/LightGBM surrogates. SALib sensitivity, Optuna/PyMoo optimization."
+    },
+    {
+      "name": "Ship Recycling & Dismantling Expert System",
+      "description": "Django app. HKC + Basel + EU SRR + ILO compliance. 204-activity workflow DAG. 7 report types."
+    },
+    {
+      "name": "LLM Patent Similarity Search (Pangeon / Intellipat)",
+      "description": "Embedding + LLM semantic scoring. EC2 → AWS Lambda re-architecture (30% cost reduction, 5–7× faster). Terraform GUI.",
+      "url": "https://srihari-sirisipalli.github.io/work/patent-similarity"
+    },
+    {
+      "name": "Multi-Input DC-DC Converter Surrogate & Inverse Design",
+      "description": "Physics-informed network with 5-layer OOD gate. XGBoost R² 0.985. ~10⁴ inference speedup. PyQt5 GUI for parameter pinning."
+    },
+    {
+      "name": "Vibration Diagnostics Rule Engine (ISO 10816)",
+      "description": "13 diagnostic rules for rotating machinery (unbalance, misalignment, bearing defects, rotor faults). 30+ features. ISO 10816 severity mapping."
+    },
+    {
+      "name": "zapstays.in — Hostel & Co-Living Platform (live production)",
+      "description": "~9K LOC PHP 8. 50 pages, 60 API endpoints, 20+ database tables. Real-time chat, Google OAuth, admin tools, CSV export, audit log.",
+      "url": "https://zapstays.in"
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "Andhra University — CODEIAM Hackathon",
+      "position": "Mentor",
+      "startDate": "2024-07-01",
+      "endDate": "2024-07-31",
+      "summary": "Mentored 3 teams; 2 teams ranked in the top 5 of 40."
+    },
+    {
+      "organization": "Mahindra University — AERO Sports Meet",
+      "position": "Volunteer & Security Team",
+      "startDate": "2019-01-01",
+      "endDate": "2022-12-31"
+    },
+    {
+      "organization": "Mahindra University — Zenith Science Club",
+      "position": "Core Team",
+      "startDate": "2019-01-01",
+      "endDate": "2022-12-31",
+      "summary": "Core team for MU Research Symposium 2020."
+    }
+  ]
+}
