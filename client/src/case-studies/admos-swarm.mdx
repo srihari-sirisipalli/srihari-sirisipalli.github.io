@@ -1,25 +1,39 @@
 ## The paper
 
-ADMOS: An Adaptive Dual-Mode Operational Swarm for Resilient Asset Defense under Communication Jamming. Co-authored, preprint on Research Square, under peer review at Discover Vehicles (Springer Nature).
+**Adaptive dual mode operational swarm control for resilient asset defense under communication jamming.**
+Hassan, M. H. S., Varma, D. S. N. V. P. R., Bobbadi, J. K., Dudaboyina, N. S. M., Sirisipalli, N., **Sirisipalli, S. H.**, & Gunnu, G. R. (2026). *Discover Vehicles*, 2, 34. Springer Nature.
+
+Published 31 August 2026. Received 7 June 2026, accepted 21 August 2026. DOI: [10.1007/s44465-026-00041-0](https://doi.org/10.1007/s44465-026-00041-0). Peer-reviewed, open access.
 
 ## The question
 
-Many multi-UAV systems assume the robots can always communicate with one another. In practice that assumption fails: environmental conditions, interference, or deliberate jamming can degrade or eliminate the communication link. A swarm that depends entirely on coordination loses one of its greatest strengths the moment the link drops. The paper asks whether a swarm can keep protecting a critical asset even when communication between its members is severely degraded or completely gone.
+Many multi-UAV systems assume the robots can always communicate with one another. In practice that assumption fails: environmental conditions, interference, or deliberate jamming can degrade or eliminate the communication link. A swarm that depends entirely on coordination loses one of its greatest strengths the moment the link drops. In the evaluated consensus baseline, coordination degrades sharply as packet loss approaches 40%. The paper asks whether a swarm can keep protecting a critical asset even when communication between its members is severely degraded or completely gone.
 
 ## The architecture
 
-ADMOS combines three ideas:
+ADMOS combines three coordinated elements:
 
-**Consistent distributed state estimation.** Each UAV maintains a shared belief about the world without relying on a single coordinator that could be jammed or lost.
+**Distributed state estimation using Covariance Intersection.** Each UAV maintains a shared belief about the world without relying on a single coordinator that could be jammed or lost. CI provides consistent fusion under unknown cross-correlation when its covariance assumptions hold.
 
-**Adaptive mode switching.** A hybrid supervisor lets each agent slide between cooperative and autonomous operation based on the observed communication state. Under healthy links, the swarm acts as one. Under jamming, individuals fall back to autonomous defence.
+**Hybrid mode supervisor with dwell-time hysteresis.** A supervisor transitions each agent between cooperative and autonomous operation using hysteresis and a positive minimum dwell time. This bounds switching in the implemented controller so the swarm cannot chatter across modes.
 
-**Safety-aware control.** A higher-order control-barrier-function filter keeps the individual and collective behaviour inside safe operating envelopes across the mode transition.
+**Higher-order control-barrier-function safety filter.** A HOCBF filter, solved as a 10 Hz quadratic program, provides the forward-invariance certificate when the tightened constraints are feasible and the stated uncertainty bound holds.
 
 The design goal is graceful degradation, not abrupt mission failure.
+
+## What the paper shows
+
+Under the stated dynamics, bounded-disturbance, common-equilibrium, and dwell-time assumptions, the paper derives a conditional input-to-state-stability (ISS) bound for each admissible global mode assignment and switching sequence, and explicitly identifies where the certificate does not apply.
+
+In 80-trial simulations per scenario using a high-fidelity quadrotor simulator:
+
+- ADMOS achieved asset-protection rates of **92.5%** under healthy links and **84.0%** under full jamming.
+- The consensus baseline achieved **78.4%** and **42.0%** respectively.
+- No safety violations were observed in the evaluated trials under feasible operation and the stated sensing/uncertainty conditions.
+- Ablation experiments quantify the contribution of each architectural element.
 
 ## Where it sits
 
 Autonomous systems moving into contested and unpredictable environments need to keep working when the world does not cooperate. ADMOS is a small contribution to the broader question of how to design systems that stay useful when their assumptions break.
 
-Read the preprint: [gist.science/paper/rs/rs-9957095](https://gist.science/paper/rs/rs-9957095)
+Read the paper on Springer: [link.springer.com/article/10.1007/s44465-026-00041-0](https://link.springer.com/article/10.1007/s44465-026-00041-0).

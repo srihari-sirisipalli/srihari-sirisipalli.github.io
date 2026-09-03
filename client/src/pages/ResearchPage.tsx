@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { researchProjects } from "@/data/projects";
 import PortfolioCard from "@/components/work/PortfolioCard";
+import Publications from "@/components/sections/Publications";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 
 export default function ResearchPage() {
@@ -28,6 +29,23 @@ export default function ResearchPage() {
           engineering R&amp;D, an autonomous swarm paper, and frameworks I use
           to help teams pick the right technology.
         </p>
+      </motion.div>
+
+      <Publications />
+
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-8"
+      >
+        <p className="text-sm text-accent tracking-wide mb-3 uppercase font-medium">
+          Ongoing research
+        </p>
+        <h2 className="font-display text-display-md text-ink">
+          Threads in <em className="italic text-accent">progress</em>.
+        </h2>
       </motion.div>
 
       <motion.ul

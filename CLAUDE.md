@@ -14,9 +14,13 @@ There is no test runner and no lint script configured. Type errors fail `build`.
 
 `.github/workflows/deploy.yml` deploys to GitHub Pages on every push to `main`: `npm ci && npm run build`, then uploads `dist/` as the Pages artifact. `client/public/.nojekyll` and `client/public/404.html` ship with the build.
 
+## Resume artifacts
+
+Source of truth is `resume/Sri_Hari_Sirisipalli_CV.yaml`, rendered with [RenderCV](https://rendercv.com) (`engineeringresumes` theme; Typst-typeset). Regenerate per `resume/README.md`. Deployed PDF is `client/public/Sri_Hari_Sirisipalli_Resume.pdf`; `Sri_Hari_Sirisipalli_Resume.pdf` at repo root and `Sri_Hari_Sirisipalli_Resume.md` are secondary artifacts kept for direct-download convenience. Publications list also lives in `client/src/data/publications.ts` for the site's `/research` page.
+
 ## Ignore these stale files at the repo root
 
-`replit.md` describes an Express/Drizzle/Postgres/TanStack-Query stack that does not exist. `Sri_Hari_Sirisipalli_Resume_v2.html`, `resume-style.css`, `generate_pitch_deck.py`, `attached_assets/`, and `references/` are unrelated to the site build. The site's source lives only under `client/`.
+`replit.md` describes an Express/Drizzle/Postgres/TanStack-Query stack that does not exist. `generate_pitch_deck.py`, `attached_assets/`, and `references/` are unrelated to the site build. The site's source lives only under `client/`.
 
 ## Architecture
 

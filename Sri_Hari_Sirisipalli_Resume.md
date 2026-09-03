@@ -118,10 +118,11 @@ Jun 2022 to Dec 2022 · Bangalore · Remote
 
 ## Publications
 
-**ADMOS: An Adaptive Dual-Mode Operational Swarm for Resilient Asset Defense under Communication Jamming.**
-Research Square (Preprint, under review at Discover Vehicles, Springer Nature). Jul 15, 2026.
-Authors: Mohamed Hijazy Shazin Hassan, Dandu S. N. V. P. R. Varma, Jaswanth Kumar Bobbadi, Neeraj Sree Mailee Dudaboyina, Narendra Sirisipalli, **Sri Hari Sirisipalli**, Giri Rajasekhar Gunnu.
-DOI: [gist.science/paper/rs/rs-9957095](https://gist.science/paper/rs/rs-9957095)
+**Adaptive dual mode operational swarm control for resilient asset defense under communication jamming.**
+Hassan, M. H. S., Varma, D. S. N. V. P. R., Bobbadi, J. K., Dudaboyina, N. S. M., Sirisipalli, N., **Sirisipalli, S. H.**, & Gunnu, G. R. (2026). *Discover Vehicles*, 2, 34. Springer Nature. Peer-reviewed, open access.
+Published 31 Aug 2026. DOI: [10.1007/s44465-026-00041-0](https://doi.org/10.1007/s44465-026-00041-0)
+
+Co-authored a resilient multi-UAV swarm architecture that keeps protecting a critical asset under communication jamming. Combines Covariance Intersection state fusion, a hysteresis + dwell-time hybrid supervisor, and a 10 Hz higher-order control-barrier-function safety filter. Simulated asset-protection rate: 84% under full jamming vs 42% for the consensus baseline.
 
 ---
 

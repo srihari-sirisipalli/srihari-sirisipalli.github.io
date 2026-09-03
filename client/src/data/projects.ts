@@ -118,11 +118,14 @@ export const portfolio: PortfolioProject[] = [
     title: "ADMOS: Adaptive Dual-Mode Operational Swarm",
     category: "Autonomous Systems Research",
     type: "research",
-    tags: ["UAV Swarms", "Control", "Springer Preprint", "Co-author"],
+    tags: ["UAV Swarms", "Control", "Springer Nature", "Peer-reviewed"],
     description:
-      "Co-authored paper on a resilient multi-UAV swarm that adaptively switches between cooperative and autonomous modes to defend an asset under communication jamming. Preprint on Research Square, under review at Discover Vehicles (Springer).",
+      "Co-authored, peer-reviewed paper in Discover Vehicles (Springer Nature, 2026) on a resilient multi-UAV swarm architecture that adaptively switches between cooperative and autonomous modes to defend an asset under communication jamming. Combines Covariance Intersection state fusion, a hysteresis-based hybrid supervisor, and a higher-order control-barrier-function safety filter.",
     image: "/work/admos.svg",
-    links: [{ label: "Preprint", url: "https://gist.science/paper/rs/rs-9957095" }],
+    links: [
+      { label: "Read on Springer", url: "https://link.springer.com/article/10.1007/s44465-026-00041-0" },
+      { label: "DOI", url: "https://doi.org/10.1007/s44465-026-00041-0" },
+    ],
   },
   {
     id: "docforge",
