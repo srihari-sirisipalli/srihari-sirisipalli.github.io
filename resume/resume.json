@@ -23,12 +23,12 @@
       "position": "Fractional CTO",
       "location": "Remote (part-time)",
       "startDate": "2026-02-01",
-      "summary": "Fractional CTO. Own architecture, hiring input, code review, engineering standards, and delivery cadence across product, mobile, and backend.",
+      "summary": "Fractional CTO. Own product-engineering strategy, architecture, hiring input, and delivery cadence across web, mobile, and backend.",
       "highlights": [
-        "Own architecture decisions, hiring input, code review, and engineering standards across the full product.",
-        "Rebuild openct.co website end to end: new design system, information architecture, and content flow.",
-        "Rebuild the Openct Flutter mobile app end to end: new architecture, state management, and design system.",
-        "Architect new backend on DigitalOcean, Redis, and PostgreSQL. Integrate third-party payment, communication, and analytics providers.",
+        "Own product-engineering strategy, architecture decisions, hiring input, and engineering standards across the full product surface.",
+        "Ship openct.co website rebuild end to end: new design system, information architecture, and content flow.",
+        "Ship Openct Flutter mobile app rebuild end to end: new architecture, state management, and design system.",
+        "Architect and deploy new backend on DigitalOcean, Redis, and PostgreSQL; integrate third-party payment, communication, and analytics providers.",
         "Run CI/CD for mobile and backend; own observability, incident response, and deployment automation."
       ]
     },
@@ -39,7 +39,7 @@
       "startDate": "2023-06-01",
       "summary": "Consulting practice building physics-grounded AI, digital twins, and industry software end to end. Also leading engineering teams on marine, offshore, and naval design programs.",
       "highlights": [
-        "AUV Engineering Lead: leading a multi-discipline team on a sub-100 m body-of-revolution Autonomous Underwater Vehicle (CFRP pressure hull, vectored thruster, autonomous survey). Applying requirements-driven MBSE and V-model with FMEA from concept through vehicle delivery. Personally own hull structural analysis and thruster safety FMEA.",
+        "AUV Engineering Lead: leading a 5-engineer multi-discipline team on a sub-100 m body-of-revolution Autonomous Underwater Vehicle (CFRP pressure hull, vectored thruster, autonomous survey). Applying requirements-driven MBSE and V-model with FMEA from concept through vehicle delivery. Personally own hull structural analysis and thruster safety FMEA.",
         "Offshore riser digital twin: coupled Bentley MOSES hydrodynamics with custom-Python FEA and OpenTURNS reliability. Live twin ingests measured motion and current, updates fatigue budget in real time, flags at-risk components. Surrogate holds R^2 0.9992 for significant-wave-height regression across 88,560 stratified sea states; 40,000+ tracked ML runs.",
         "Real-time offline 3D AI avatar (deployed): Whisper + Ollama + LangChain + WebSockets + Three.js pipeline. STT p50 latency reduced 75% and TTS 52% vs the initial baseline on RTX 4090 hardware.",
         "Computer vision for SCCL mining (in production build-out): 11 detection features (helmet, PPE, proximity, blast zones, license plates) and a live Network Operations Center dashboard. Cattle biometric retrieval at scale on 100,000+ images using SimCLR embeddings, FAISS multi-index, 20 distributed workers.",
