@@ -96,6 +96,18 @@
         "Converted TensorFlow and PyTorch models to ONNX for cross-platform deployment.",
         "Optimized inference via structured pruning and post-training quantization; validated numerical parity across formats."
       ]
+    },
+    {
+      "name": "Dojima Networks",
+      "position": "Software Engineer Intern",
+      "location": "Remote (Bangalore, India)",
+      "startDate": "2022-06-01",
+      "endDate": "2022-12-31",
+      "highlights": [
+        "Integrated Polkadot ecosystem components for cross-chain interoperability.",
+        "Implemented cross-chain communication workflows for transaction routing and state synchronization.",
+        "Deployed Prometheus and Grafana monitoring stack for real-time API observability."
+      ]
     }
   ],
   "education": [
