@@ -2,10 +2,10 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Sri Hari Sirisipalli",
-    "label": "Physics-grounded AI Systems Engineer | Digital Twins, Computer Vision, Autonomous Systems",
+    "label": "Lead Engineer | Marine, Offshore, Naval & AUV Engineering × Applied AI, LLMs, Digital Twins",
     "email": "sriharisirisipalli0@gmail.com",
     "url": "https://srihari-sirisipalli.github.io",
-    "summary": "AI systems engineer who ships production ML on top of real physics. 3+ years shipping LLMs, computer vision, and digital twins end to end, backed by CFD, FEA, and reliability engineering. Currently Fractional CTO at Openct and Engineering Lead on an Autonomous Underwater Vehicle (AUV) program. Co-author on a peer-reviewed multi-UAV swarm control paper (Discover Vehicles, Springer Nature, 2026). Available for full-time, contract, or fractional-CTO engagements; remote across timezones from Visakhapatnam, India.",
+    "summary": "Lead engineer working two domains at once. Marine, offshore, and naval engineering (AUV design, ship design, offshore structures, hydrodynamics, CFD, FEA, reliability, IMO/SOLAS/IACS/DNV-GL class work) and applied AI (LLMs, generative AI, computer vision, digital twins, RAG). 3+ years shipping systems end to end from concept to production. Currently Fractional CTO at Openct and Engineering Lead on a 5-engineer Autonomous Underwater Vehicle (AUV) program. Co-author on peer-reviewed multi-UAV swarm control paper (Discover Vehicles, Springer Nature, 2026). Available for full-time, contract, or fractional-CTO engagements; remote across timezones from Visakhapatnam, India.",
     "location": {
       "city": "Visakhapatnam",
       "region": "Andhra Pradesh",
