@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "9", label: "Hydrostatic integration methods" },
+  { value: "13", label: "GUI workspaces" },
+  { value: "~450", label: "Tests across modules" },
+  { value: "Maxsurf", label: "Parity reference" },
+]} />
+
 ## The problem
 
 Naval-architecture computation at the early-stage hull-design level is dominated by expensive commercial software. For independent analysts, small yards, and academic groups, that pricing locks the discipline behind a paywall.
@@ -25,5 +32,9 @@ Each domain module gets its own workspace. The cross-cutting feature most analys
 Around 450 tests across the 13 modules, with the Maxsurf parity case treated as a first-class regression. Module work that breaks the parity test does not merge.
 
 ## What broke
+
+<Callout kind="warning" title="Parity checks find quiet errors">
+Published JONSWAP RAOs failed the parity check because low-frequency wave-spectrum integration was too coarse. Internal test data would not have caught it. Parity checks against published references catch a whole class of quiet errors.
+</Callout>
 
 The first seakeeping module produced plausible-looking but wrong RAOs because the wave-spectrum integration sampled too coarsely at low frequencies. Published JONSWAP results failed the parity check. Re-sampling with a denser low-frequency mesh and switching to a quadrature better suited to the spectral shape brought the RAOs into agreement. Lesson: parity checks against published references catch a whole class of quiet errors that internal test data never will.

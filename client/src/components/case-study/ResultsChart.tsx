@@ -25,7 +25,7 @@ interface ResultsChartProps {
   yLabel?: string;
 }
 
-const palette = ["#E4572E", "#B4421F", "#1A1A1A", "#4A4A4A", "#8B8B8B", "#DDD5C6"];
+const palette = ["#00E5FF", "#00FF9C", "#FFB800", "#A3A3B0", "#52525E", "#F0F0F5"];
 
 export default function ResultsChart({
   kind,
@@ -59,14 +59,14 @@ function renderChart(
   series: { dataKey: string; label?: string; color?: string }[],
   yLabel?: string,
 ) {
-  const axisColor = "#8B8B8B";
-  const gridColor = "rgba(26,26,26,0.08)";
+  const axisColor = "#A3A3B0";
+  const gridColor = "rgba(30,31,40,0.6)";
   const tooltipStyle = {
-    backgroundColor: "#FFFFFF",
-    border: "1px solid #DDD5C6",
+    backgroundColor: "#12131A",
+    border: "1px solid #1E1F28",
     borderRadius: 8,
     fontSize: 12,
-    color: "#1A1A1A",
+    color: "#F0F0F5",
   } as const;
 
   const commonAxes = (
@@ -83,7 +83,7 @@ function renderChart(
             : undefined
         }
       />
-      <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(228,87,46,0.08)" }} />
+      <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,229,255,0.08)" }} />
       {series.length > 1 && <Legend wrapperStyle={{ fontSize: 11, color: axisColor }} />}
     </>
   );

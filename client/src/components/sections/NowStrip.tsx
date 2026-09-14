@@ -27,17 +27,17 @@ export default function NowStrip() {
         <div className="flex items-center gap-3 shrink-0">
           <span className="relative flex h-2 w-2" aria-hidden>
             <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />
           </span>
-          <span className="text-xs uppercase tracking-wide text-accent font-medium">
+          <span className="mono-eyebrow text-accent">
             Now
           </span>
         </div>
-        <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
+        <p className="text-sm sm:text-base text-ink leading-relaxed">
           {personal.now.focus}
         </p>
         {updated && (
-          <p className="text-xs text-ink-faint sm:ml-auto shrink-0">
+          <p className="mono-eyebrow sm:ml-auto shrink-0">
             Updated {updated}
           </p>
         )}

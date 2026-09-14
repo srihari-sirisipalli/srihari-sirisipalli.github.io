@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "92.5%", label: "Asset protection · healthy link" },
+  { value: "84.0%", label: "Asset protection · full jamming" },
+  { value: "80", label: "Trials per scenario" },
+  { value: "10 Hz", label: "HOCBF safety filter QP rate" },
+]} />
+
 ## The paper
 
 **Adaptive dual mode operational swarm control for resilient asset defense under communication jamming.**
@@ -20,6 +27,10 @@ ADMOS combines three coordinated elements:
 **Higher-order control-barrier-function safety filter.** A HOCBF filter, solved as a 10 Hz quadratic program, provides the forward-invariance certificate when the tightened constraints are feasible and the stated uncertainty bound holds.
 
 The design goal is graceful degradation, not abrupt mission failure.
+
+<Callout kind="insight" title="The bet">
+When the communication link drops, a well-designed swarm should slow down, not stop. Every architectural choice trades peak performance for a working system under contested conditions.
+</Callout>
 
 ## What the paper shows
 

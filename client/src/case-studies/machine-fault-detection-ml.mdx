@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "~45", label: "Physical features per sample" },
+  { value: "3", label: "Persisted artefacts per run" },
+  { value: "PCA", label: "Dimensionality reduction" },
+  { value: "1 knob", label: "Anomaly threshold" },
+]} />
+
 ## What it is
 
 MFDMS (Machine Fault Detection and Monitoring System) is a vibration-based ML fault-detection library paired with a desktop app. Load raw vibration signals, compute physically-motivated features, reduce dimensionality, cluster the healthy operating space, and flag anomalies in new data against the learned model.
@@ -13,6 +20,10 @@ MFDMS (Machine Fault Detection and Monitoring System) is a vibration-based ML fa
 **Detection.** Any new sample gets standardised, PCA-projected, and scored against the nearest cluster centroid. Samples beyond a user-set distance threshold are flagged as anomalies. The threshold is a knob, not a mystery.
 
 ## Design choices
+
+<Callout kind="insight" title="Physics-first features, ML-second">
+Features come from vibration engineering literature. The ML learns the geometry of the healthy state, it does not learn what a fault is from scratch. Explainable to a maintenance engineer, not just a data scientist.
+</Callout>
 
 **Physics-first features, ML-second.** The features come from vibration engineering literature. The ML learns the geometry of the healthy state, it does not learn what a fault is from scratch. This makes the system explainable to a maintenance engineer, not just a data scientist.
 

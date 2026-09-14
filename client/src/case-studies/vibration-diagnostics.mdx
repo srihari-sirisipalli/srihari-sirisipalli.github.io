@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "13", label: "Fault-family rules" },
+  { value: "BPFO / BPFI / BSF / FTF", label: "Bearing frequencies from geometry" },
+  { value: "A / B / C / D", label: "ISO 10816 severity zones" },
+  { value: "2 scores", label: "Confidence · severity per diagnosis" },
+]} />
+
 ## The problem
 
 Rotating machinery (motors, pumps, turbines, gearboxes) fails in a small number of characteristic ways: unbalance, misalignment, looseness, bearing defects, rotor bar issues, stator eccentricity. Each fault leaves a fingerprint in the vibration spectrum. Practitioners know these fingerprints well. What they need is a diagnostic tool that surfaces the right diagnosis with the right evidence, not a black-box classifier that just returns a label.
@@ -9,6 +16,10 @@ A rule engine, not a classifier. Every diagnosis comes with a for-and-against ev
 Bearing defect frequencies (BPFO, BPFI, BSF, FTF) are computed from bearing geometry. Overall vibration velocity is mapped to ISO 10816 severity zones (A/B/C/D). Each diagnosis carries a confidence score and a severity score. Together they answer both "what is going on" and "how urgent is it."
 
 ## Why rules, not ML
+
+<Callout kind="insight" title="Transparency beats adaptivity here">
+Practitioners already know the fingerprints. A rule engine gives them the reasoning, not just a label. The ML counterpart lives in a separate project for the "different from baseline" half.
+</Callout>
 
 An unsupervised ML detector is good at flagging that something is different from baseline. A rule engine is good at saying what the difference means. For fault diagnosis in rotating machinery, where practitioners already know the fingerprints, transparency is more valuable than adaptivity. The ML counterpart to this tool is a separate project ([MFDMS](/work/machine-fault-detection-ml)) that handles the "different from baseline" half.
 

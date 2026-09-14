@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "156", label: "Features per sample" },
+  { value: "2-stage", label: "Hierarchical heading model" },
+  { value: "sin/cos", label: "Circular encoding for heading" },
+  { value: "Campaign", label: "Level of dataset split" },
+]} />
+
 ## The problem
 
 Offshore risers fatigue under combined wave loading and vessel motion. Predicting the loading environment well enough to make fatigue and motion calls in near-real-time is a model-engineering problem as much as a physics one. The simulators that produce ground truth are too slow to call inside an operational loop.
@@ -21,5 +28,9 @@ Random Forest won on the significant wave height head after a sweep over depth, 
 New simulations land in object storage. A job re-derives features, triggers an evaluation sweep, and if a candidate beats the live model on the held-out test, it gets promoted. Strict campaign-level dataset partitioning: a simulation campaign goes entirely into either train or test, never both.
 
 ## What broke
+
+<Callout kind="warning" title="Random splits lie">
+The heading regressor looked spectacular on a stratified random split and fell apart on a temporal split. It was learning per-burst structure that did not generalise. Campaign-level splits cost R-squared points but produced numbers that survived new data.
+</Callout>
 
 The first heading regressor looked spectacular on a stratified random split and fell apart on a temporal split. The model was learning per-burst structure that did not generalise across simulation campaigns. Switching to campaign-level splits cost a few R-squared points but produced numbers that survived contact with new data. That was the highest-impact change in the whole project.

@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "4", label: "Regulatory frameworks · HKC · Basel · SRR · ILO" },
+  { value: "40+", label: "Intake parameters" },
+  { value: "15", label: "Hazmat categories" },
+  { value: "204", label: "Standardised activities in DAG" },
+]} />
+
 ## The problem
 
 Ship recycling has to satisfy multiple regulatory frameworks (Hong Kong Convention, Basel Convention, EU SRR, ILO Guidelines) at the same time, sequence safe cutting operations across hundreds of components, track hazardous materials inventory across the whole vessel, and produce an economically viable plan. In practice that work is split across separate experts and separate spreadsheets, with the cross-checks done by hand.
@@ -29,5 +36,9 @@ HKC, Basel, EU SRR, and ILO Guidelines each run as an independent rule engine th
 SRP (Ship Recycling Plan), Compliance, Hazmat, Safety, Environmental, Economic, Workflow. The regulator, the yard, the insurer, and the owner each want a different cut of the same plan. Each report renders to PDF via WeasyPrint with consistent branding.
 
 ## What broke
+
+<Callout kind="warning" title="A topological sort is not a critical path">
+Optimisers latched onto the first valid sequence regardless of how long it took, producing plans that were dependency-correct and operationally absurd. Duration-weighted longest-path fixed it. Downstream code assumes the distinction unless you make it explicit.
+</Callout>
 
 The first version of the critical-path output sorted the DAG topologically but did not weight by duration. Optimisers latched onto the first valid sequence regardless of how long it actually took, which produced plans that were technically dependency-correct and operationally absurd. Adding duration-weighted longest-path fixed it. Lesson: a topological sort is not a critical path, and downstream code will assume it is unless you make the distinction explicit.

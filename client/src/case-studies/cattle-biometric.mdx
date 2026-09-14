@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "100K+", label: "Retrieval index scale" },
+  { value: "<1s", label: "Top-k latency" },
+  { value: "20", label: "Distributed enrolment workers" },
+  { value: "3", label: "Canonical views per animal" },
+]} />
+
 ## What it is
 
 Goodhar. A cattle biometric identification system built for a state agritech initiative, at herd scale. The system identifies individual animals from images so that ownership, health records, and subsidy tracking can attach to a specific animal instead of a tag or a form.
@@ -22,7 +29,11 @@ Field teams are running a companion app for image capture. The app handles image
 
 ## The field app
 
-The registration app is the piece that is live right now. Operators capture animals in the field, the app runs quality gates (blur, angle, occlusion, lighting), and only accepted frames enter the enrolment queue. Bad data does not get into training, which is the whole point of running collection this way.
+The registration app is the piece that is live right now. Operators capture animals in the field, the app runs quality gates (blur, angle, occlusion, lighting), and only accepted frames enter the enrolment queue.
+
+<Callout kind="insight" title="Bad data does not get into training">
+Every enrolment frame passes a blur, angle, occlusion, and lighting gate before it reaches the queue. Fixing dataset quality at capture is cheaper than fixing it at training.
+</Callout>
 
 ## What generalises
 

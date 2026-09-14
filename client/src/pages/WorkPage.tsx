@@ -27,13 +27,14 @@ export default function WorkPage() {
         variants={fadeUp}
         className="mb-16"
       >
-        <p className="text-sm text-accent tracking-wide mb-4 uppercase font-medium">
-          Work
+        <p className="mono-eyebrow text-accent mb-4">
+          <span className="text-ink-faint mr-2">/</span>Work
         </p>
-        <h1 className="font-display text-display-lg text-ink mb-6 max-w-3xl">
-          Things I&apos;ve <em className="italic text-accent">led</em> and <em className="italic text-accent">built</em>.
+        <h1 className="font-display font-bold text-display-lg text-ink mb-6 max-w-3xl leading-[1.05]">
+          Things I&apos;ve <span className="text-accent">led</span> and{" "}
+          <span className="text-accent">built</span>.
         </h1>
-        <p className="text-lg text-ink-soft max-w-2xl">
+        <p className="text-lg text-ink-soft max-w-2xl leading-relaxed">
           Products, systems, engineering projects, apps, industry software.
           Shipped for clients and built inside my own practice.
         </p>
@@ -45,10 +46,10 @@ export default function WorkPage() {
             key={cat}
             onClick={() => setCategory(cat)}
             className={cn(
-              "text-sm px-4 py-2 rounded-full border transition-colors",
+              "font-mono text-xs uppercase tracking-mono px-4 py-2 rounded-full border transition-all",
               category === cat
-                ? "bg-ink text-bg border-ink"
-                : "bg-transparent text-ink-soft border-rule hover:border-ink hover:text-ink",
+                ? "bg-accent text-accent-ink border-accent shadow-lit"
+                : "bg-transparent text-ink-soft border-rule hover:border-accent/60 hover:text-ink",
             )}
           >
             {cat}

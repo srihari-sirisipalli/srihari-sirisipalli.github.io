@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "Lambda", label: "Fan-out compute · not always-on EC2" },
+  { value: "FAISS", label: "Sharded by classification block" },
+  { value: "2 levels", label: "Fan-out + in-Lambda multiprocessing" },
+  { value: "Terraform", label: "Per-client baseline" },
+]} />
+
 ## What it is
 
 Pangeon is a startup studio. Intellipat is one of its portfolio startups: an LLM-powered patent product. It finds prior art for a query patent using embedding retrieval to narrow the field, then an LLM to score each candidate on how close it really is.
@@ -15,6 +22,10 @@ Two levels of parallelism worth naming. Per request, the scoring fan-out is asyn
 Every client account gets the same stack via Terraform: Amplify front, Lambda compute, IAM, monitoring, security baseline. New environments are a `terraform apply`, not a runbook.
 
 ## What broke
+
+<Callout kind="warning" title="Fan-out is only fast until it isn't">
+The initial Lambda concurrency limit clipped fan-out under burst. Queue depth outran function scaling. A CloudWatch dashboard tracking invocations against the cap made it obvious. Raise the cap, add async fall-through, peak-day throughput held.
+</Callout>
 
 The initial Lambda concurrency limit clipped the fan-out under burst. The queue grew faster than the function scaled. A CloudWatch dashboard tracking invocations against the concurrency cap made it obvious. Raise the cap, add a fall-through to async invocation, and peak-day throughput stopped degrading.
 

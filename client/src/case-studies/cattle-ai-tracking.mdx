@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "6", label: "Cattle classes filtered from COCO" },
+  { value: "640→960", label: "Fast preset · accuracy preset" },
+  { value: "FP16", label: "Auto on CUDA GPU" },
+  { value: "3", label: "Output artefacts per run" },
+]} />
+
 ## What it is
 
 A live cattle detection and tracking app. Upload a video, get annotated frames with per-animal IDs, along with a JSON report and per-frame metrics.
@@ -23,3 +30,7 @@ The default COCO model handles the easy cases. For dense herds, unusual camera a
 ## Where it fits
 
 Livestock counting, herd behaviour observation, welfare monitoring, and inventory verification. Any setting where you have video of cattle and need reliable per-animal identification over time.
+
+<Callout kind="insight" title="The unlock">
+The default COCO model handles easy cases. For dense herds, unusual angles, buffalo, calves, or night video, a custom cattle-trained YOLO dropped into the model field gives a bigger accuracy jump than any config tuning.
+</Callout>

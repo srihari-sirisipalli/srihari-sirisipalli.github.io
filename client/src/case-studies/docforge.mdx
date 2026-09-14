@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "5", label: "Pipeline stages" },
+  { value: "110", label: "Pytest tests" },
+  { value: "3", label: "Supported VLMs" },
+  { value: "4", label: "Export formats" },
+]} />
+
 ## What it is
 
 An offline PDF organiser. You drop a folder of messy PDFs, DocForge reads each one with a local vision-language model and produces clean descriptive filenames and a real folder structure. Everything runs on the machine. Nothing leaves.
@@ -88,4 +95,8 @@ DocForge/
 
 ## Why it exists
 
-Every professional accumulates a folder full of scanned PDFs with names like `IMG_3847.pdf` and `Copy of Final_v2_FINAL.pdf`. Cloud OCR services want your documents on their servers. DocForge is the version of that tool that never asks.
+Every professional accumulates a folder full of scanned PDFs with names like `IMG_3847.pdf` and `Copy of Final_v2_FINAL.pdf`. Cloud OCR services want your documents on their servers.
+
+<Callout kind="insight" title="The version that never asks">
+DocForge runs entirely on the local machine. No cloud, no telemetry, no upload. Every rename is reversible via job-scoped rollback.
+</Callout>

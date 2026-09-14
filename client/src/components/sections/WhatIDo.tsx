@@ -23,21 +23,22 @@ const pillars: { icon: LucideIcon; label: string; hint: string }[] = [
 
 export default function WhatIDo() {
   return (
-    <section className="py-24 sm:py-32 px-5 sm:px-8">
+    <section className="py-24 sm:py-32 px-5 sm:px-8 border-t border-rule">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-12"
+          className="mb-14 flex flex-col gap-4"
         >
-          <p className="text-sm text-accent tracking-wide mb-4 uppercase font-medium">
-            What I do
+          <p className="mono-eyebrow text-accent">
+            <span className="text-ink-faint mr-2">01</span>What I do
           </p>
-          <h2 className="font-display text-display-lg text-ink max-w-3xl">
-            Lead. Engineer. <em className="italic text-accent">Build</em>.<br />
-            End-to-end.
+          <h2 className="font-display text-display-lg font-bold text-ink max-w-3xl leading-[1.05]">
+            Lead. Engineer. <span className="text-accent">Build</span>.
+            <br />
+            End to end.
           </h2>
         </motion.div>
 
@@ -46,19 +47,32 @@ export default function WhatIDo() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-rule border border-rule rounded-2xl overflow-hidden"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-rule border border-rule rounded-2xl overflow-hidden"
         >
-          {pillars.map((p) => {
+          {pillars.map((p, idx) => {
             const Icon = p.icon;
             return (
               <motion.li
                 key={p.label}
                 variants={staggerItem}
-                className="bg-bg-elev p-6 sm:p-8 hover:bg-accent-soft transition-colors group cursor-default"
+                className="relative bg-bg-elev p-6 sm:p-7 hover:bg-bg-sunk transition-colors group cursor-default"
               >
-                <Icon size={20} className="text-accent mb-4 transition-transform group-hover:-translate-y-0.5" />
-                <p className="font-display font-medium text-lg sm:text-xl text-ink mb-1">{p.label}</p>
-                <p className="text-sm text-ink-faint">{p.hint}</p>
+                <div className="flex items-start justify-between mb-5">
+                  <Icon size={22} className="text-accent transition-transform group-hover:-translate-y-0.5 group-hover:scale-110" strokeWidth={1.5} />
+                  <span className="mono-eyebrow text-ink-faint">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <p className="font-display font-bold text-lg sm:text-xl text-ink mb-2 leading-tight">
+                  {p.label}
+                </p>
+                <p className="text-sm text-ink-soft leading-relaxed">
+                  {p.hint}
+                </p>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 border border-accent opacity-0 group-hover:opacity-40 transition-opacity rounded-none"
+                />
               </motion.li>
             );
           })}

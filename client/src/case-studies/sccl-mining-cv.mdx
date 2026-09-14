@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "11", label: "Live analytics features" },
+  { value: "7", label: "NOC dashboard views" },
+  { value: "16", label: "Camera mosaic tiles" },
+  { value: "Simulator", label: "Every feature testable without cameras" },
+]} />
+
 ## Status
 
 Upcoming. Currently in the pre-implementation phase.
@@ -44,5 +51,9 @@ Built in Dash. Seven views, all wired to the same analytics backend, all live.
 - **Simulator mode.** The whole thing runs off a scripted simulator without a live camera estate for demos and CI.
 
 ## The design constraint
+
+<Callout kind="insight" title="Nothing aspirational on the dashboard">
+Every feature is buildable, wired, and testable in the simulator before it hits a real camera. That kept the delivery honest: every tile has a working feature behind it, or it does not ship.
+</Callout>
 
 Every feature is buildable, wired, and testable in the simulator before it hits a real camera. That kept the delivery honest: nothing on the dashboard was aspirational, every tile had a working feature behind it.

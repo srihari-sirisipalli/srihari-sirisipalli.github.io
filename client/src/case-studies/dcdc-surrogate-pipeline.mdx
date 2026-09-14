@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "μs", label: "Surrogate inference" },
+  { value: "5", label: "OOD trust checks" },
+  { value: "2", label: "Failure threshold" },
+  { value: "XGBoost", label: "Winning test performance" },
+]} />
+
 ## What it is
 
 A machine-learning surrogate for a dual-input DC-DC power converter. The classical solver is accurate but slow. The surrogate predicts the same behaviour in microseconds so an engineer can actually explore the design space, or specify a target and get a candidate design back.
@@ -17,5 +24,9 @@ Sweeping the converter's design space with the analytical solver is painful. Inv
 **Inverse design.** Differential evolution over the surrogate. You specify a target output vector, you get a candidate parameter set back in a handful of seconds. A small PyQt GUI wraps it for engineers who want to pin some parameters and search over the rest.
 
 ## What I learned
+
+<Callout kind="insight" title="Physical constraints belong in the training signal">
+The first model looked great on average error and quietly violated the physics. Once the RGA row-sum identity went into the loss, the failures stopped. Aggregate metrics hide a lot; the invariant does not.
+</Callout>
 
 The first model looked great on average error and quietly violated the physics. Aggregate metrics can hide a lot. Once the physical invariant went into the loss, the failures stopped. Physical constraints belong in the training signal, not in the post-hoc audit.

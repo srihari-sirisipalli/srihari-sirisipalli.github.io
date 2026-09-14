@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "5", label: "Analysis types · linear/nonlinear/eigen" },
+  { value: "~600", label: "Tests + 10 reference scenarios" },
+  { value: "Lanczos", label: "First-n modes without full factorisation" },
+  { value: "Skyline", label: "Storage for banded connectivity" },
+]} />
+
 ## The problem
 
 Off-the-shelf FEA packages for offshore structures are expensive, closed-source, and slow to iterate against. If you want to script a new analysis driver, embed FEA inside another tool, or check what a commercial solver actually computed, you cannot.
@@ -27,5 +34,9 @@ PyQt5 and OpenGL viewer over the Python core. Seven analysis workspaces (one per
 Around 600 tests at high coverage, with ten reference scenarios committed alongside expected outputs. New solver work that shifts a reference result at the fourth decimal place fails CI. Reference cases with expected outputs, committed to git, are the cheapest insurance you can buy on a numerics codebase.
 
 ## What broke
+
+<Callout kind="warning" title="Committed references catch fourth-decimal drift">
+A non-linear dynamic release silently used the small-strain assumption inside the P-Delta branch. Top-of-jacket displacements looked plausible but were slightly under-conservative. The reference-scenario regression at the fourth decimal caught it; inputs alone would not have.
+</Callout>
 
 An early non-linear dynamic release silently used the small-strain assumption inside the P-Delta branch, which gave plausible-looking but slightly under-conservative top-of-jacket displacements. Caught it because a reference scenario flagged a regression at the fourth decimal place between releases. Inputs alone would not have caught it.

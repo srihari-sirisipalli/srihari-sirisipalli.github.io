@@ -18,17 +18,17 @@ export default function CaseStudyLayout({
     <article className="max-w-3xl mx-auto px-5 sm:px-8 pt-32 pb-24 sm:pt-40 sm:pb-32">
       <Link
         href="/work"
-        className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-accent transition-colors mb-12 link-underline"
+        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-mono text-ink-soft hover:text-accent transition-colors mb-12 link-underline"
       >
         <ArrowLeft size={14} />
         All work
       </Link>
 
       <header className="mb-16">
-        <p className="text-sm text-accent uppercase tracking-wide font-medium mb-4">
+        <p className="mono-eyebrow text-accent mb-4">
           {project.category}
         </p>
-        <h1 className="font-display text-display-lg text-ink mb-6">
+        <h1 className="font-display font-bold text-display-lg text-ink mb-6 leading-[1.05]">
           {project.title}
         </h1>
         <p className="text-lg text-ink-soft leading-relaxed">
@@ -39,7 +39,7 @@ export default function CaseStudyLayout({
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="text-xs text-ink-soft border border-rule px-2.5 py-1 rounded-full"
+                className="font-mono text-xs text-ink-soft border border-rule px-2.5 py-1 rounded-full hover:border-accent hover:text-accent transition-colors"
               >
                 {tag}
               </li>
@@ -54,7 +54,7 @@ export default function CaseStudyLayout({
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-ink text-bg px-4 py-2 rounded-full text-sm font-medium hover:bg-accent transition-colors"
+                className="inline-flex items-center gap-1.5 bg-accent text-accent-ink px-4 py-2 rounded-full text-xs font-mono font-medium uppercase tracking-mono hover:shadow-lit transition-all"
               >
                 {l.label}
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
@@ -69,7 +69,7 @@ export default function CaseStudyLayout({
       <footer className="mt-16 pt-8 border-t border-rule">
         <Link
           href="/work"
-          className="inline-flex items-center gap-1.5 text-sm text-ink hover:text-accent transition-colors link-underline"
+          className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-mono text-ink-soft hover:text-accent transition-colors link-underline"
         >
           <ArrowLeft size={14} />
           More work

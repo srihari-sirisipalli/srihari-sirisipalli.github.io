@@ -18,13 +18,14 @@ export default function ResearchPage() {
         variants={fadeUp}
         className="mb-16"
       >
-        <p className="text-sm text-accent tracking-wide mb-4 uppercase font-medium">
-          Research
+        <p className="mono-eyebrow text-accent mb-4">
+          <span className="text-ink-faint mr-2">/</span>Research
         </p>
-        <h1 className="font-display text-display-lg text-ink mb-6 max-w-3xl">
-          Research alongside the <em className="italic text-accent">product work</em>.
+        <h1 className="font-display font-bold text-display-lg text-ink mb-6 max-w-3xl leading-[1.05]">
+          Research alongside the{" "}
+          <span className="text-accent">product work</span>.
         </h1>
-        <p className="text-lg text-ink-soft max-w-2xl">
+        <p className="text-lg text-ink-soft max-w-2xl leading-relaxed">
           Longer-horizon threads. Autonomous underwater systems, ML for
           engineering R&amp;D, an autonomous swarm paper, and frameworks I use
           to help teams pick the right technology.
@@ -40,11 +41,11 @@ export default function ResearchPage() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mb-8"
       >
-        <p className="text-sm text-accent tracking-wide mb-3 uppercase font-medium">
+        <p className="mono-eyebrow text-accent mb-3">
           Ongoing research
         </p>
-        <h2 className="font-display text-display-md text-ink">
-          Threads in <em className="italic text-accent">progress</em>.
+        <h2 className="font-display font-bold text-display-md text-ink leading-[1.1]">
+          Threads in <span className="text-accent">progress</span>.
         </h2>
       </motion.div>
 

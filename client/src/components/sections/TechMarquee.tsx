@@ -45,8 +45,10 @@ export default function TechMarquee() {
   const doubled = [...items, ...items];
 
   return (
-    <section className="py-16 sm:py-20 border-y border-rule bg-bg-sunk overflow-hidden">
-      <p className="text-center text-xs uppercase tracking-wide text-ink-faint mb-8 font-medium">
+    <section className="py-16 sm:py-20 border-y border-rule bg-bg-sunk overflow-hidden relative">
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-40 bg-gradient-to-r from-bg-sunk to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-40 bg-gradient-to-l from-bg-sunk to-transparent z-10" />
+      <p className="text-center mono-eyebrow mb-8">
         Selected stack
       </p>
       <div className="relative">
@@ -62,9 +64,10 @@ export default function TechMarquee() {
           {doubled.map((item, i) => (
             <span
               key={`${item}-${i}`}
-              className="font-display text-2xl sm:text-3xl text-ink-soft flex-shrink-0"
+              className="font-mono text-base sm:text-lg text-ink-soft flex-shrink-0 tracking-mono flex items-center gap-6 hover:text-accent transition-colors"
             >
               {item}
+              <span className="text-accent/40">·</span>
             </span>
           ))}
         </motion.div>

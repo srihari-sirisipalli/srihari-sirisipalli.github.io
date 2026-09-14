@@ -17,20 +17,21 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
 
   const inner = (
     <article className="group h-full flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:group-hover:translate-y-0">
-      <div className="aspect-[16/10] rounded-xl overflow-hidden bg-accent-soft border border-rule mb-4 group-hover:border-accent transition-all duration-500 group-hover:shadow-[0_18px_50px_-30px_rgba(11,25,48,0.35)]">
+      <div className="aspect-[16/10] rounded-xl overflow-hidden bg-bg-sunk border border-rule mb-4 group-hover:border-accent/60 transition-all duration-500 group-hover:shadow-[0_20px_60px_-24px_rgba(0,229,255,0.35)] relative">
         <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] opacity-90 group-hover:opacity-100"
           onError={(e) => {
             (e.target as HTMLImageElement).src = "/work/placeholder.svg";
           }}
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg/40 to-transparent pointer-events-none" />
       </div>
-      <p className="text-xs text-ink-faint uppercase tracking-wide mb-2 font-medium">
+      <p className="mono-eyebrow mb-2">
         {project.category}
       </p>
-      <h3 className="font-display text-xl text-ink mb-2 flex items-start gap-2 group-hover:text-accent transition-colors">
+      <h3 className="font-display font-bold text-xl text-ink mb-2 flex items-start gap-2 group-hover:text-accent transition-colors leading-tight">
         <span>{project.title}</span>
         {externalHref && (
           <ArrowUpRight size={16} className="text-ink-faint mt-1.5 group-hover:text-accent transition-colors" />
@@ -43,7 +44,7 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
         {project.tags.map((tag) => (
           <li
             key={tag}
-            className="text-xs text-ink-soft border border-rule px-2.5 py-1 rounded-full"
+            className="font-mono text-xs text-ink-soft border border-rule px-2.5 py-1 rounded-full hover:border-accent hover:text-accent transition-colors"
           >
             {tag}
           </li>

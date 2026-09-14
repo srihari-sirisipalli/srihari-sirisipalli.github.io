@@ -22,19 +22,19 @@ export default function FeaturedWork() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-sm text-accent tracking-wide mb-4 uppercase font-medium">
-              Selected work
+            <p className="mono-eyebrow text-accent mb-4">
+              <span className="text-ink-faint mr-2">02</span>Selected work
             </p>
-            <h2 className="font-display text-display-lg text-ink">
-              Recent <em className="italic text-accent">builds</em>.
+            <h2 className="font-display font-bold text-display-lg text-ink leading-[1.05]">
+              Recent <span className="text-accent">builds</span>.
             </h2>
           </motion.div>
           <Link
             href="/work"
-            className="text-sm text-ink font-medium inline-flex items-center gap-1 link-underline"
+            className="font-mono text-xs uppercase tracking-mono text-ink-soft hover:text-accent inline-flex items-center gap-1 link-underline transition-colors"
           >
             All work
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={14} />
           </Link>
         </div>
 
@@ -62,20 +62,21 @@ function ProjectPreviewCard({ project }: { project: typeof portfolio[number] }) 
 
   const inner = (
     <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:group-hover:translate-y-0">
-      <div className="aspect-[4/3] rounded-xl overflow-hidden bg-accent-soft border border-rule mb-4 group-hover:border-accent transition-all duration-500 group-hover:shadow-[0_18px_50px_-30px_rgba(11,25,48,0.35)]">
+      <div className="aspect-[4/3] rounded-xl overflow-hidden bg-bg-sunk border border-rule mb-4 group-hover:border-accent/60 transition-all duration-500 group-hover:shadow-[0_20px_60px_-24px_rgba(0,229,255,0.35)] relative">
         <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] opacity-90 group-hover:opacity-100"
           onError={(e) => {
             (e.target as HTMLImageElement).src = "/work/placeholder.svg";
           }}
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg/40 to-transparent pointer-events-none" />
       </div>
-      <p className="text-xs text-ink-faint uppercase tracking-wide mb-2 font-medium">
+      <p className="mono-eyebrow mb-2">
         {project.category}
       </p>
-      <h3 className="font-display text-xl text-ink mb-2 group-hover:text-accent transition-colors">
+      <h3 className="font-display font-bold text-xl text-ink mb-2 group-hover:text-accent transition-colors leading-tight">
         {project.title}
       </h3>
       <p className="text-sm text-ink-soft leading-relaxed">

@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "Solo", label: "From empty repo to production" },
+  { value: "3", label: "Roles · traveler · owner · admin" },
+  { value: "Live", label: "zapstays.in" },
+  { value: "0", label: "Composer or Node in production" },
+]} />
+
 ## What it is
 
 A hostel and co-living platform connecting travelers with verified owners across India. Live at zapstays.in. Built as a solo full-stack project from empty repository to production.
@@ -23,6 +30,10 @@ A hostel and co-living platform connecting travelers with verified owners across
 - City synonym search: "Vizag" finds "Visakhapatnam," "Bombay" finds "Mumbai"
 
 ## Design choices
+
+<Callout kind="insight" title="Quote-based, not booking">
+Owners set expectations directly, travelers get real answers, the platform doesn't hold funds. Different from Airbnb by design. That single choice removes a lot of infrastructure and a lot of trust problems.
+</Callout>
 
 **No Composer, no Node in production.** Vanilla PHP 8 with hand-rolled dependencies. Drop it on cPanel, import the SQL, go. The deployment story stays simple because the runtime stays simple.
 

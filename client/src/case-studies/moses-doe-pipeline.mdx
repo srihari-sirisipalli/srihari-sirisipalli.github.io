@@ -1,3 +1,10 @@
+<MetricRow metrics={[
+  { value: "80", label: "Inputs sampled" },
+  { value: "4", label: "Ballast zones · stratified LHS" },
+  { value: "12", label: "Output sheets per case" },
+  { value: "ms", label: "Surrogate iteration cost" },
+]} />
+
 ## The problem
 
 Bentley MOSES is the offshore-engineering standard for sea-transport hydrodynamics, but it is a single-case GUI tool. To explore design space at any meaningful resolution you need to drive it programmatically across thousands of parameter combinations, parse its multi-format outputs, and feed the results into something that lets you ask new questions without re-running the simulator. None of that is built in.
@@ -25,5 +32,9 @@ Two heads: a stability classifier (passes IMO criteria yes or no) and a motion r
 Optuna for single-objective ballast tuning. PyMoo NSGA-II for the multi-objective stability-vs-motion frontier. Both run on top of the surrogate, not the simulator, so design iterations cost milliseconds instead of minutes.
 
 ## What broke
+
+<Callout kind="warning" title="Silent parser drift">
+Three MOSES warning lines shifted column offsets and produced offset bending-moment values for a whole batch. SHAP flagged a physically impossible feature relationship, which surfaced the bug. Parser tests now re-validate against six reference checksums on every cold start.
+</Callout>
 
 The first parser was naive about MOSES warning lines. Three of them shifted column offsets in a way that silently produced offset bending-moment values for a batch of cases. Caught it during sensitivity analysis when SHAP flagged a feature whose physical relationship made no sense. Lesson: parser tests using known-good reference cases should run before a long DOE batch, not after. The parser now re-validates against six reference checksums on every cold start.

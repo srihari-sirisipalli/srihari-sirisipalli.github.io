@@ -35,11 +35,11 @@ export default function Publications() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mb-8"
       >
-        <p className="text-sm text-accent tracking-wide mb-3 uppercase font-medium">
+        <p className="mono-eyebrow text-accent mb-3">
           Publications
         </p>
-        <h2 className="font-display text-display-md text-ink">
-          Peer-reviewed <em className="italic text-accent">papers</em>.
+        <h2 className="font-display font-bold text-display-md text-ink leading-[1.1]">
+          Peer-reviewed <span className="text-accent">papers</span>.
         </h2>
       </motion.div>
 
@@ -66,11 +66,11 @@ function PublicationCard({ pub }: { pub: Publication }) {
       href={pub.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block rounded-xl p-6 sm:p-7 border border-rule bg-bg-elev transition-all duration-500 hover:border-accent hover:-translate-y-1 hover:shadow-[0_18px_50px_-30px_rgba(11,25,48,0.35)] motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="card-lit group block rounded-xl p-6 sm:p-7 bg-bg-elev motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink-faint uppercase tracking-wide mb-4 font-medium">
-        <span className="inline-flex items-center gap-1.5">
-          <FileText size={13} className="text-accent" />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-ink-faint uppercase tracking-mono mb-4">
+        <span className="inline-flex items-center gap-1.5 text-accent">
+          <FileText size={13} />
           {pub.type === "journal" ? "Journal article" : pub.type === "conference" ? "Conference paper" : "Preprint"}
         </span>
         <span className="text-rule">·</span>
@@ -89,7 +89,7 @@ function PublicationCard({ pub }: { pub: Publication }) {
         )}
       </div>
 
-      <h3 className="font-display text-xl sm:text-2xl text-ink mb-3 leading-snug group-hover:text-accent transition-colors flex items-start gap-2">
+      <h3 className="font-display font-bold text-xl sm:text-2xl text-ink mb-3 leading-snug group-hover:text-accent transition-colors flex items-start gap-2">
         <span>{pub.title}</span>
         <ArrowUpRight
           size={18}
@@ -98,17 +98,17 @@ function PublicationCard({ pub }: { pub: Publication }) {
       </h3>
 
       <p className="text-sm text-ink-soft mb-3">{boldAuthor(pub.authors)}</p>
-      <p className="text-sm text-ink-faint mb-4 italic">{pub.venue}</p>
+      <p className="text-sm text-ink-faint mb-4">{pub.venue}</p>
 
       <p className="text-sm text-ink-soft leading-relaxed mb-5">{pub.summary}</p>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs tracking-mono">
         <span className="text-ink-faint">
           Role: <span className="text-ink-soft">{pub.role}</span>
         </span>
         <span className="text-rule">·</span>
         <span className="text-ink-faint">
-          DOI: <span className="text-accent font-medium">{pub.doi}</span>
+          DOI: <span className="text-accent">{pub.doi}</span>
         </span>
       </div>
 
@@ -116,7 +116,7 @@ function PublicationCard({ pub }: { pub: Publication }) {
         {pub.keywords.map((k) => (
           <li
             key={k}
-            className="text-xs text-ink-soft border border-rule px-2.5 py-1 rounded-full"
+            className="font-mono text-xs text-ink-soft border border-rule px-2.5 py-1 rounded-full hover:border-accent hover:text-accent transition-colors"
           >
             {k}
           </li>

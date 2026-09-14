@@ -32,7 +32,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
     <article className="max-w-3xl mx-auto px-5 sm:px-8 pt-32 pb-24 sm:pt-40 sm:pb-32">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-accent transition-colors mb-12 link-underline"
+        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-mono text-ink-soft hover:text-accent transition-colors mb-12 link-underline"
       >
         <ArrowLeft size={14} />
         All posts
@@ -40,9 +40,9 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
 
       <header className="mb-12">
         {post.date && (
-          <p className="text-xs text-ink-faint mb-3 uppercase tracking-wide">{post.date}</p>
+          <p className="mono-eyebrow text-accent mb-3">{post.date}</p>
         )}
-        <h1 className="font-display text-display-lg text-ink mb-4">{post.title}</h1>
+        <h1 className="font-display font-bold text-display-lg text-ink mb-4 leading-[1.05]">{post.title}</h1>
         {post.summary && (
           <p className="text-lg text-ink-soft leading-relaxed">{post.summary}</p>
         )}

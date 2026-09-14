@@ -29,19 +29,19 @@ export default function LatestWriting() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-sm text-accent tracking-wide mb-4 uppercase font-medium">
-              Latest writing
+            <p className="mono-eyebrow text-accent mb-4">
+              <span className="text-ink-faint mr-2">07</span>Latest writing
             </p>
-            <h2 className="font-display text-display-lg text-ink">
-              Notes from the <em className="italic text-accent">practice</em>.
+            <h2 className="font-display font-bold text-display-lg text-ink leading-[1.05]">
+              Notes from the <span className="text-accent">practice</span>.
             </h2>
           </motion.div>
           <Link
             href="/blog"
-            className="text-sm text-ink font-medium inline-flex items-center gap-1 link-underline"
+            className="font-mono text-xs uppercase tracking-mono text-ink-soft hover:text-accent inline-flex items-center gap-1 link-underline transition-colors"
           >
             All writing
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={14} />
           </Link>
         </div>
 
@@ -53,15 +53,15 @@ export default function LatestWriting() {
           className="grid md:grid-cols-2 gap-6 md:gap-8"
         >
           {latest.map((post) => (
-            <motion.li key={post.slug} variants={staggerItem}>
+            <motion.li key={post.slug} variants={staggerItem} className="group">
               <Link
                 href={`/blog/${post.slug}`}
-                className="block group rounded-xl p-6 sm:p-7 border border-rule bg-bg-elev transition-all duration-500 hover:border-accent hover:-translate-y-1 hover:shadow-[0_18px_50px_-30px_rgba(11,25,48,0.35)] motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="card-lit block rounded-xl p-6 sm:p-7 bg-bg-elev transition-all duration-500 motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                <p className="text-xs text-ink-faint uppercase tracking-wide mb-3 font-medium">
+                <p className="mono-eyebrow mb-3">
                   {formatDate(post.date)}
                 </p>
-                <h3 className="font-display text-xl sm:text-2xl text-ink mb-3 group-hover:text-accent transition-colors flex items-start gap-2">
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-ink mb-3 group-hover:text-accent transition-colors flex items-start gap-2 leading-tight">
                   <span>{post.title}</span>
                   <ArrowUpRight
                     size={18}

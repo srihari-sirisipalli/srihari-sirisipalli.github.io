@@ -13,10 +13,10 @@ export default function About() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-sm text-accent tracking-wide mb-4 uppercase font-medium">
-            About
+          <p className="mono-eyebrow text-accent mb-4">
+            <span className="text-ink-faint mr-2">09</span>About
           </p>
-          <p className="font-display text-3xl md:text-4xl text-ink leading-tight max-w-4xl mb-10">
+          <p className="font-display font-bold text-3xl md:text-4xl text-ink leading-[1.1] max-w-4xl mb-10 tracking-[-0.02em]">
             {personal.bio[0]}
           </p>
 
@@ -42,46 +42,46 @@ export default function About() {
                   },
                 }}
               >
-                <dd className="font-display text-3xl sm:text-4xl text-ink leading-none mb-2">
+                <dd className="font-display font-bold text-4xl sm:text-5xl text-accent leading-none mb-2">
                   <AnimatedCounter value={s.value} suffix={s.suffix} />
                 </dd>
-                <dt className="text-xs sm:text-sm text-ink-faint uppercase tracking-wide">
+                <dt className="mono-eyebrow">
                   {s.label}
                 </dt>
               </motion.div>
             ))}
           </motion.dl>
 
-          <div className="grid md:grid-cols-2 gap-x-16 gap-y-6 max-w-4xl">
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-8 max-w-4xl">
             <div>
-              <p className="text-sm text-ink-faint mb-2 uppercase tracking-wide">Now</p>
-              <p className="text-ink-soft">
+              <p className="mono-eyebrow text-accent mb-3">Now</p>
+              <p className="text-ink-soft leading-relaxed">
                 Leading engineering on an Autonomous Underwater Vehicle (AUV)
-                project. Fractional CTO at Openct. Independent practice picking
+                build. Fractional CTO at Openct. Independent practice picking
                 up the work a client needs. Engineering on projects, or
-                building products end-to-end.
+                shipping products end to end.
               </p>
             </div>
             <div>
-              <p className="text-sm text-ink-faint mb-2 uppercase tracking-wide">Where</p>
-              <p className="text-ink-soft">
+              <p className="mono-eyebrow text-accent mb-3">Where</p>
+              <p className="text-ink-soft leading-relaxed">
                 {personal.location}. Working remote across timezones.
               </p>
             </div>
             <div>
-              <p className="text-sm text-ink-faint mb-2 uppercase tracking-wide">Recent roles</p>
-              <ul className="text-ink-soft space-y-1">
-                <li>{consultingRole.title} &middot; {consultingRole.company}</li>
+              <p className="mono-eyebrow text-accent mb-3">Recent roles</p>
+              <ul className="text-ink-soft space-y-2 font-mono text-sm">
+                <li>{consultingRole.title} <span className="text-ink-faint">/</span> {consultingRole.company}</li>
                 {workExperience.slice(0, 2).map((r) => (
-                  <li key={r.id}>{r.title} &middot; {r.company}</li>
+                  <li key={r.id}>{r.title} <span className="text-ink-faint">/</span> {r.company}</li>
                 ))}
               </ul>
             </div>
             <div>
-              <p className="text-sm text-ink-faint mb-2 uppercase tracking-wide">Also</p>
-              <p className="text-ink-soft">
+              <p className="mono-eyebrow text-accent mb-3">Also</p>
+              <p className="text-ink-soft leading-relaxed">
                 Research alongside product work. Co-author on the ADMOS UAV
-                swarm preprint. Mentored 3 teams at CODEIAM hackathon, 2 landed
+                swarm paper. Mentored 3 teams at CODEIAM hackathon, 2 landed
                 in the top 5 of 40.
               </p>
             </div>
