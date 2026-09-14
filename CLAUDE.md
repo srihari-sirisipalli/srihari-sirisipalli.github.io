@@ -16,11 +16,7 @@ There is no test runner and no lint script configured. Type errors fail `build`.
 
 ## Resume artifacts
 
-Source of truth is `resume/resume.json` — [JSON Resume](https://jsonresume.org) schema v1.0.0. Rendered with [`resumed`](https://github.com/rbardini/resumed) + `jsonresume-theme-onepage-plus` (installed on demand, not saved to package.json). Regenerate per `resume/README.md`. Deployed PDF at `client/public/Sri_Hari_Sirisipalli_Resume.pdf`; `Sri_Hari_Sirisipalli_Resume.pdf` at repo root and `Sri_Hari_Sirisipalli_Resume.md` are secondary artifacts kept for direct-download convenience. Publications list also lives in `client/src/data/publications.ts` for the site's `/research` page.
-
-## Ignore these stale files at the repo root
-
-`replit.md` describes an Express/Drizzle/Postgres/TanStack-Query stack that does not exist. `generate_pitch_deck.py`, `attached_assets/`, and `references/` are unrelated to the site build. The site's source lives only under `client/`.
+Source of truth is `resume/resume.json` — [JSON Resume](https://jsonresume.org) schema v1.0.0. Rendered with [`resumed`](https://github.com/rbardini/resumed) + `jsonresume-theme-onepage-plus` (installed on demand, not saved to package.json). Regenerate per `resume/README.md`. Deployed PDF at `client/public/Sri_Hari_Sirisipalli_Resume.pdf`; `resume/Sri_Hari_Sirisipalli_Resume.pdf` and `resume/Sri_Hari_Sirisipalli_Resume.md` are secondary artifacts kept for direct-download convenience. Publications list also lives in `client/src/data/publications.ts` for the site's `/research` page.
 
 ## Architecture
 

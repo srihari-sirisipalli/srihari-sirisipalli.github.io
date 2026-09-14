@@ -12,7 +12,7 @@ Content in `resume.json` has been reviewed by a 7-persona panel (ATS parser, sen
 npm install --no-save resumed puppeteer jsonresume-theme-onepage-plus
 npx resumed export resume/resume.json --theme jsonresume-theme-onepage-plus --output resume/out.pdf
 cp resume/out.pdf client/public/Sri_Hari_Sirisipalli_Resume.pdf
-cp resume/out.pdf Sri_Hari_Sirisipalli_Resume.pdf
+cp resume/out.pdf resume/Sri_Hari_Sirisipalli_Resume.pdf
 ```
 
 The deployed PDF at `client/public/Sri_Hari_Sirisipalli_Resume.pdf` is served by GitHub Pages at `/Sri_Hari_Sirisipalli_Resume.pdf`.
