@@ -6,3 +6,4 @@ vite.config.ts.*
 *.tar.gz
 CLAUDE.local.md
 .claude/settings.local.json
+.local/

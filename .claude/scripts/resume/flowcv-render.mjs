@@ -1,3 +1,13 @@
+// Builds: the resume PDF (FlowCV-style layout) from the JSON Resume source.
+// Inputs: resume/resume.json (JSON Resume schema v1.0.0).
+// Output: the PDF path given as the second argument (deployed copy is
+//   client/public/Sri_Hari_Sirisipalli_Resume.pdf, secondary copy is
+//   resume/Sri_Hari_Sirisipalli_Resume.pdf). An intermediate .html is written
+//   beside the PDF; delete it afterwards.
+// Needs: puppeteer, installed on demand: npm install --no-save puppeteer
+// Run (from the repo root):
+//   node .claude/scripts/resume/flowcv-render.mjs resume/resume.json client/public/Sri_Hari_Sirisipalli_Resume.pdf
+//
 // FlowCV-exact renderer for JSON Resume.
 // Visually matches the flowcv.com PDF output:
 //   - Centered header (name / title / contact row with icons)
