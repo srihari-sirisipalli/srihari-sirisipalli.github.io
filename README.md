@@ -242,7 +242,21 @@ React 18 · TypeScript · Vite · Tailwind · framer-motion · wouter (routing) 
 - `/work/:id` Project deep dive (case study, MDX-authored)
 - `/experience` Career timeline + role deep dives + capability matrix
 - `/about` Long-form bio + stats + skills + education + leadership
-- `/contact` Form + Calendly + socials
+- `/contact` Calendly, email and social links (no form; the site has no backend)
+
+### Folder map
+| Folder | Contents |
+|---|---|
+| `client/index.html` | HTML entry point and Google Fonts links |
+| `client/src/` | React application: pages, components, layout and styles |
+| `client/src/data/` | Site content as typed data files (profile, experience, projects, skills, education, publications, blog, case-study metadata) |
+| `client/src/case-studies/` | Case studies written in MDX, one file per project |
+| `client/src/blog/` | Blog posts |
+| `client/public/` | Static assets copied as-is: favicon, resume PDF, sitemap, robots.txt, SPA 404 redirect |
+| `resume/` | Resume source (`resume.json`, Markdown) and the PDF renderer; see `resume/README.md` |
+| `.github/workflows/` | GitHub Pages build and deploy workflow |
+
+Content lives in `client/src/data/*.ts` and `client/src/case-studies/*.mdx`. To change copy, edit those files, not the components.
 
 ### Run locally
 ```bash
