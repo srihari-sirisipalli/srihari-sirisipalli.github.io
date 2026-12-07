@@ -48,14 +48,14 @@ GitHub Pages SPA fallback: `client/public/404.html` encodes the requested path a
 
 - Top-level links: `/work` (Work), `/research` (Research), `/experience` (Experience), `/blog` (Writing). Logo links to `/`.
 - A "Book a call" CTA (calendly link from `data/personal.ts`) sits on the far right on desktop, inline on mobile.
-- No active-route indicator or `layoutId` animation; active state is not styled distinctly. Links use plain hover-to-`accent` color.
+- Active route (via wouter `useLocation` + an `isActive` helper) renders `text-accent` with a 2px cyan underline animated through framer-motion `layoutId="nav-active"`.
 - Header adds a subtle shadow after scrolling 12px. Mobile menu is a simple open/close hamburger.
 
-`components/layout/Footer.tsx` mirrors the top row.
+`components/layout/Footer.tsx` is a 3-column block (Contact / Elsewhere / Colophon).
 
 ### Content is data, not JSX (with two exceptions)
 
-Most content lives in `client/src/data/*.ts`: `personal`, `experience`, `projects`, `skills`, `education`, `blog`, `caseStudies`. Section components import these. **To change copy, edit the data file, not the component.**
+Most content lives in `client/src/data/*.ts`: `personal`, `experience`, `projects`, `skills`, `education`, `publications`, `blog`, `caseStudies`. Section components import these. **To change copy, edit the data file, not the component.**
 
 `PortfolioProject` in `data/projects.ts` carries an optional `metrics?: PortfolioMetric[]` used to surface hero numbers on cards and case studies.
 
@@ -67,27 +67,30 @@ Most content lives in `client/src/data/*.ts`: `personal`, `experience`, `project
 
 Rendered in order in `HomePage.tsx`:
 
-1. `Hero` — name, tagline, "I *lead*, *engineer*, and *build*." heading with italic accent verbs, "Book a call" + "See the work" CTAs, photo of Sri (`/sri.jpg` with `/sri-placeholder.svg` fallback).
-2. `WhatIDo` — capability summary.
-3. `TechMarquee` — scrolling technology strip.
-4. `FeaturedWork` — highlighted subset of `projects.ts` entries.
-5. `About` — condensed bio (also the target of the `#about` anchor).
-6. `Contact` — form + Calendly + socials (also the `#contact` anchor). No backend: form must post to a third-party endpoint or be a `mailto:` fallback; check its current implementation before wiring anything new.
+`Hero` → `NowStrip` → `WhatIDo` → `TechMarquee` → `FeaturedWork` → `LatestWriting` → `About` (`#about`) → `Contact` (`#contact`).
+
+- `Hero`: cyan glow layers, grid mask, rotating radar SVG, corner-bracketed photo (`/sri.jpg`, `/sri-placeholder.svg` fallback), stats strip under the CTAs.
+- `NowStrip` reads `personal.ts`; `LatestWriting` reads `data/blog.ts`.
+- `Contact` has **no form**: Calendly, `mailto:`, social links and resume link, all from `personal.ts`. There is no backend; any form would need a third-party endpoint.
 
 ### Styling
 
-Ivory + midnight-navy + rust editorial palette. Light mode only (no `darkMode: "class"` configured). Custom Tailwind tokens in `tailwind.config.ts`:
+Dark-only "bold / tech" theme: near-black canvas + electric-cyan accent. The palette is dark by design, not via a `darkMode` toggle (none configured). Custom Tailwind tokens in `tailwind.config.ts`:
 
-- `bg` (`#F5EFE4` ivory) with `bg-elev` and `bg-sunk` variants.
-- `ink` (`#0B1930` deep navy) with `ink-soft` and `ink-faint` text tones.
-- `rule` (`#E2D9C4` hairline) with `rule-soft` variant. Use for borders and dividers.
-- `accent` (`#B04A2A` rust) with `accent-ink` and `accent-soft` variants.
+- `bg` (`#0A0A0F`) with `bg-elev` and `bg-sunk` variants.
+- `ink` (`#F0F0F5`) with `ink-soft` and `ink-faint` (`#7A7A88`, chosen for WCAG AA at small sizes; don't darken it).
+- `rule` (`#1E1F28`) with `rule-soft`. Use for borders and dividers.
+- `accent` (`#00E5FF` cyan) with `accent-ink` (dark text on cyan) and `accent-soft` (translucent).
+- `signal-ok` (`#00FF9C`) and `signal-warn` (`#FFB800`).
+- `shadow-lit` (cyan ring + glow) for hovered cards.
 
-Prefer these tokens over raw hex.
+Prefer these tokens over raw hex. Recharts in `ResultsChart` uses a cyan/lime/gold series palette on a dark grid.
 
-Typography: `font-display` maps to **Fraunces** (editorial serif, used for h1/h2/h3 and the logo). `font-sans` maps to **Inter**. Both load from Google Fonts in `client/index.html`. There is no `font-mono` alias; use `ui-monospace, SFMono-Regular, Menlo, monospace` inline for code (matches `.case-study-prose code`). Display sizes `display-xl`/`display-lg`/`display-md` are fluid `clamp()`s with tight tracking.
+Typography: `font-display` = **Space Grotesk** (headings, logo), `font-sans` = **Inter** (body), `font-mono` = **JetBrains Mono** (nav, eyebrows, stats, metadata). All load from Google Fonts in `client/index.html`. Display sizes `display-xl`/`display-lg`/`display-md` are fluid `clamp()`s with tight tracking.
 
-Global styles in `client/src/index.css` define `.link-underline` (animated underline for inline links), `.hairline` / `.hairline-b` (rule-colored borders), and `.case-study-prose` (Fraunces headings + Inter body, ~68ch, accent-colored bullet markers, code and blockquote treatments) for MDX content.
+Global classes in `client/src/index.css`: `.link-underline`, `.hairline` / `.hairline-b`, `.mono-eyebrow` (mono section labels), `.card-lit` (card with cyan hover glow), `.corners` (corner-bracket decoration), `.animate-scanline`, `.ring-pulse`, and `.case-study-prose` (~68ch MDX typography).
+
+Case-study MDX convention: each file opens with a `MetricRow` or `Callout` above the fold; "what broke" sections go in `<Callout kind="warning">`, key decisions in `<Callout kind="insight">`.
 
 A `prefers-reduced-motion` rule disables animations globally. Keep that working when adding new animated elements.
 
